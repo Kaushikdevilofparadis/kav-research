@@ -1,0 +1,21 @@
+# Model routing and budgets (ADR-0003). Raising budgets is founder gate G3.
+tiers:
+  reasoning: claude-opus-5-5     # hard science, threat models, adversarial review
+  standard:  claude-sonnet-5-5   # engineering, drafting
+  fast:      claude-haiku-5-5    # routine structuring, extraction
+
+# USD per million tokens. Left null on purpose: fill from the provider's current
+# pricing page. While null, runs report cost_usd: null rather than a guess.
+prices:
+  claude-opus-5-5:   {input: null, output: null}
+  claude-sonnet-5-5: {input: null, output: null}
+  claude-haiku-5-5:  {input: null, output: null}
+
+budgets:
+  max_output_tokens_per_task: 4000
+  max_total_tokens_per_run: 200000     # input + output, across all tasks in a run
+  max_context_chars_per_input: 60000   # per input file fed to an agent
+
+execution:
+  max_parallel_tasks: 4
+  request_timeout_seconds: 300

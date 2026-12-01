@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*_private*
+keys/
+.kav/
+
+# run artefacts (logs are evidence; archive deliberately, not by accident)
+runs/*
+!runs/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/

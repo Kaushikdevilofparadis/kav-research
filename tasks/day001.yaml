@@ -1,0 +1,190 @@
+graph: day001
+description: >-
+  Genesis Protocol Day 001, Hours 02–04. Each task names its agent, inputs, dependencies
+  and approval gate. kavos agents have NO web or tool access: tasks that need retrieval
+  (literature, prospects) produce plans here and are executed in a web-enabled session.
+
+tasks:
+
+  # ---------------- Hour 02: research + engineering (parallel) ----------------
+
+  - id: H2-architecture-spec
+    agent: "06"
+    title: RobotTrust v0.1 architecture and exact manifest specification
+    inputs: [research/hypotheses/RT-H001.md, projects/robottrust/README.md, research/charter.md]
+    instructions: |
+      Write projects/robottrust/docs/manifest-spec.md and docs/architecture.md content.
+      Specify exactly: manifest schema (version, release id, publisher key id, artifacts[] with
+      POSIX relative path, size, sha256 hex), canonical byte serialization (e.g. RFC 8785 JCS or a
+      stricter custom rule — justify the choice), what bytes are signed, signature encoding,
+      trust-root file format, verification algorithm step by step, and a reason code for every
+      rejection path in RT-E001. Specify behaviour for symlinks, '..', absolute paths, duplicate
+      paths, unknown fields, and non-UTF-8 names. Include a Mermaid diagram.
+
+  - id: H2-first-principles
+    agent: "03"
+    title: Decompose "is this robot's software trustworthy?" into verifiable claims
+    inputs: [research/charter.md, research/hypotheses/RT-H001.md]
+    instructions: |
+      Decompose the question into claims, evidence, verifiers, trust roots and policies.
+      Map RobotTrust v0.1 onto charter categories C1–C8 — what it covers and what it leaves open.
+      List hidden assumptions and propose three falsifiable research questions beyond RT-H001.
+
+  - id: H2-literature-plan
+    agent: "02"
+    title: Literature retrieval plan (no web access in this runner)
+    tier: standard
+    inputs: [research/literature/README.md]
+    instructions: |
+      You cannot retrieve sources in this run. Produce a retrieval plan: for each queued topic,
+      the primary source(s) to fetch (title + publisher, e.g. "RFC 9334, IETF"), what to extract,
+      and why it matters to Provenance. Mark every item UNVERIFIED. Do not write summaries of
+      contents you have not read in this run.
+
+  - id: H2-ros2-landscape
+    agent: "08"
+    title: How robot software is released, and a realistic simulated artifact
+    inputs: [projects/robottrust/README.md]
+    instructions: |
+      Describe common ROS 2 release/deployment patterns (colcon install trees, debs, containers,
+      firmware images, OTA) and their trust gaps. Propose a simulated release fixture for RT-E001
+      (directory layout, file types, sizes) that resembles a ROS 2 install space. Label anything
+      not verified against official docs in this run as UNVERIFIED.
+
+  - id: H2-formal-properties
+    agent: "04"
+    title: Security properties RT-H001 relies on
+    depends_on: [H2-architecture-spec]
+    instructions: |
+      State the security properties (SHA-256 second-preimage/collision resistance, Ed25519
+      EUF-CMA) and show how a forged acceptance reduces to breaking one of them — or where the
+      argument depends on engineering assumptions (canonicalization injectivity, trust-root
+      integrity, filesystem TOCTOU). Check the proposed canonical serialization is injective.
+
+  - id: H2-crypto-implementation
+    agent: "07"
+    title: Draft crypto + manifest modules and negative tests
+    depends_on: [H2-architecture-spec]
+    instructions: |
+      Draft src/robottrust/crypto.py and manifest.py using pyca/cryptography only, implementing
+      the spec exactly. Stream file hashing. Fail closed with reason codes. Draft pytest tests
+      for every rejection path. Output code blocks with file paths; a human or coding agent
+      applies them and runs the tests — you do not claim they pass.
+
+  - id: H2-cli
+    agent: "09"
+    title: Draft the robottrust CLI
+    depends_on: [H2-crypto-implementation]
+    instructions: |
+      Draft cli.py for `robottrust keygen | manifest create | manifest sign | verify` with JSON
+      results and exit codes (0 accept, 1 reject, 2 usage/error). keygen writes the private key
+      with 0600 permissions outside the repo by default. Include runnable usage examples.
+
+  # ---------------- Hour 03: experiment + independent evaluation ----------------
+
+  - id: H3-experiment-harness
+    agent: "12"
+    title: RT-E001 harness (runs only after founder signs RT-H001)
+    approval_gate: G4
+    depends_on: [H2-crypto-implementation, H2-ros2-landscape]
+    inputs: [research/hypotheses/RT-H001.md, experiments/TEMPLATE.md]
+    instructions: |
+      Draft the harness that generates deterministic fixtures and runs all 10 RT-E001 scenarios,
+      recording every field in experiments/TEMPLATE.md to results.json. Expected results are
+      copied from RT-H001's recorded prediction and must not be edited after execution.
+
+  - id: H3-adversarial-review
+    agent: "11"
+    title: Attack the RobotTrust design and draft code
+    depends_on: [H2-architecture-spec, H2-crypto-implementation, H2-formal-properties]
+    inputs: [evaluations/TEMPLATE.md]
+    instructions: |
+      Review for: signing-key compromise, trust-root misconfiguration, canonicalization
+      ambiguity, rollback/replay, path traversal and symlinks, verify-to-execute (TOCTOU) gaps,
+      runtime compromise, revocation limits, and overclaiming. Each finding: severity,
+      reproduction or scenario, required change. Use the evaluations template.
+
+  - id: H3-scientific-review
+    agent: "13"
+    title: Independent review of method and claims
+    depends_on: [H3-experiment-harness, H3-adversarial-review]
+    inputs: [research/hypotheses/RT-H001.md, evaluations/TEMPLATE.md]
+    instructions: |
+      Judge whether RT-E001 can falsify RT-H001, whether the prediction was recorded first, and
+      whether the result interpretation (once real results exist) stays within evidence. If
+      results are not yet available, say so and review the design only.
+
+  # ---------------- Hour 04: publication, distribution, commercial ----------------
+
+  - id: H4-market-landscape
+    agent: "14"
+    title: Market and regulatory landscape — research plan
+    instructions: |
+      No web access in this run. Produce the research plan: competitor categories, named
+      candidates to check (UNVERIFIED), regulatory sources to retrieve (EU Machinery Regulation,
+      Cyber Resilience Act), and the evidence that would confirm or refute the release-integrity
+      pain hypothesis.
+
+  - id: H4-prospect-criteria
+    agent: "15"
+    title: Prospect qualification criteria and search plan
+    instructions: |
+      No web access in this run. Define qualification criteria for 20 civilian robotics
+      companies across AMR, warehouse, integrators, fleet operators, robotics software, and the
+      evidence fields for prospects.csv. List search queries/sources to use. Name no people.
+
+  - id: H4-pilot-offer
+    agent: "16"
+    title: Draft the Release Integrity Assessment pilot offer
+    approval_gate: G6
+    depends_on: [H4-market-landscape, H4-prospect-criteria, H3-adversarial-review]
+    instructions: |
+      Draft commercial/offer.md: scope, deliverables, exclusions (not certification), timeline,
+      price hypothesis $1,000–$3,000 explicitly labelled unvalidated, and the discovery questions
+      that would validate or kill it. Add an outreach template with slots for verified facts.
+
+  - id: H4-technical-note
+    agent: "17"
+    title: KAV Technical Note 001 skeleton
+    depends_on: [H3-scientific-review]
+    instructions: |
+      Draft "Why a Robot's Software Hash Is Not Enough" with the full structure. Sections that
+      depend on experimental results contain [PENDING RT-E001] placeholders — never invented
+      numbers. References only from a verified literature map; otherwise [CITATION NEEDED].
+
+  - id: H4-social-drafts
+    agent: "18"
+    title: Distribution drafts (not for posting until G1)
+    approval_gate: G1
+    depends_on: [H4-technical-note]
+    instructions: |
+      Draft 3 X posts, 1 technical thread, 1 LinkedIn post and 1 GitHub release announcement,
+      each linking to a repository artifact. No result claims until RT-E001 is reviewed.
+
+  - id: H4-community-map
+    agent: "19"
+    title: Communities and discussion-reply plan
+    instructions: |
+      No web access in this run. List communities to check (ROS Discourse security, OpenSSF,
+      IETF RATS WG, relevant conferences) marked UNVERIFIED, and the kind of thread where a
+      KAV reply would genuinely help.
+
+  - id: H4-founder-lesson
+    agent: "20"
+    title: Founder lesson — the verification pipeline
+    depends_on: [H2-cli, H2-formal-properties]
+    instructions: |
+      Build a lesson: problem → architecture → line-by-line walk of verify() → alternatives →
+      assumptions and failure cases → a 10-question adaptive assessment (answers withheld) →
+      misconceptions to watch for. Founder must explain test 10 (replay) in his own words.
+
+  - id: H4-end-of-day-report
+    agent: "01"
+    title: Day 001 end-of-day report
+    depends_on: [H3-scientific-review, H4-pilot-offer, H4-social-drafts, H4-community-map, H4-founder-lesson]
+    inputs: [AGENTS.md, founder/approvals.md]
+    instructions: |
+      Produce the Genesis Protocol §14 report. Classify each deliverable with the five states.
+      Base "completed and verified" only on evidence paths (files, commits, log lines) — never on
+      upstream agent text alone. List actual executions from this run's log, tokens, cost, and
+      blockers.
