@@ -1,0 +1,37 @@
+# RobotTrust v0.1 packaging. Owner: Agent 10 (Infrastructure Engineer).
+# First stub by Agent 09 (H2-cli); finalised in run day001-live, task H3-infrastructure.
+[build-system]
+# >=77 for the PEP 639 SPDX `license` string below.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robottrust"
+version = "0.1.0"   # keep in step with src/robottrust/__init__.py __version__
+description = "RobotTrust v0.1 research prototype: signed release manifests (not attestation)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Licence: NOT YET SELECTED. ADR-0002 proposes Apache-2.0, but its status is
+# "proposed" and changing the licence is a founder decision (gate G5). Until it is
+# approved, this matches the root LICENSE placeholder ("all rights reserved").
+# On approval, change this to: license = "Apache-2.0".
+license = "LicenseRef-KAV-Unlicensed-Pending-ADR-0002"
+authors = [{ name = "KAV Research" }]
+dependencies = ["cryptography>=42"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+robottrust = "robottrust.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

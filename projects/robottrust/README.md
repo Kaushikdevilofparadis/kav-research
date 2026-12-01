@@ -2,7 +2,7 @@
 
 Authenticated software-release verification for robot software artifacts. Research prototype — **not** remote attestation, not a certification, not a safety guarantee.
 
-**Status: not yet implemented in this repository.** Earlier RobotTrust work (Lab 01 hashing, Ed25519 identity demo, manifest exploration) lives on the founder's machine. Import it here before building on it, so prior work is preserved and its history is visible.
+**Status (2026-12-01): v0.1 library and CLI implemented in `src/robottrust/`, draft, not yet independently reviewed.** Implements `docs/manifest-spec.md` (draft v1). 306 tests pass, 1 skipped, observed in the cloud workspace (`PYTHONPATH=src python3 -m pytest -q`). No claim about RT-H001 is made here: the official RT-E001 run belongs to its own harness. Earlier RobotTrust work (Lab 01 hashing, Ed25519 identity demo, manifest exploration) was recorded as living on the founder's machine. Import it before building on it, so that history stays visible.
 
 ## v0.1 scope (Day 001, Hour 02)
 1. SHA-256 fingerprint of an artifact (streamed/incremental)
@@ -17,3 +17,80 @@ Authenticated software-release verification for robot software artifacts. Resear
 10. Docs, tests, RT-E001 harness
 
 Use `cryptography` (pyca) for primitives; no hand-rolled cryptography. Canonical serialization must be specified exactly in `docs/manifest-spec.md` before signing code is written.
+
+## Usage
+
+Install for development: `pip install -e projects/robottrust`. That provides the `robottrust` command. Without installing, run `PYTHONPATH=src python3 -m robottrust.cli ...` from this directory.
+
+The transcript below was run on 2026-12-01 in the cloud workspace with a throwaway key and a two-file release (`config/params.yaml` = `rate: 10\n`, empty `share/nav/.keep`). The output is real. Long lines are wrapped, and the scratch home directory is shown as `~`. Your key_id will differ, because every keygen makes a new key.
+
+**1. Generate a signing key.** This writes `~/.kav/keys/NAME.key` (PKCS#8 PEM, mode 0600) and `NAME.pub` (64 hex characters). It refuses to overwrite either file, and it refuses to write inside a git working tree unless you pass `--allow-in-repo`. It never prints the private key.
+
+```
+$ robottrust keygen
+key_id: d7d76a28c589b86cb3cdff64b1a0723201f09e6d84f3fb3210bd68cafad4857b
+public_key: b11d7242a51f9ed48632cd2abe5f945fae33befa2cd1e76657421a3b2b232439
+private_key_file: ~/.kav/keys/robottrust-signing.key  (mode 0600; never share or commit it)
+public_key_file: ~/.kav/keys/robottrust-signing.pub
+
+$ cd /home/claude/kav-research && robottrust keygen --out-dir keys        # exit 1
+robottrust: error: refusing to write a private key inside the git working tree /home/claude/kav-research (AGENTS.md section 4); choose another --out-dir or pass --allow-in-repo
+```
+
+**2. Build the verifier's trust root** from public keys. This is a convenience command. On a real verifier, the trust root must reach the machine out-of-band (spec §6.2).
+
+```
+$ robottrust trust-root ~/.kav/keys/robottrust-signing.pub --label "Example publisher" -o trust-root.json
+trust_root: trust-root.json (1 key(s))
+  d7d76a28c589b86cb3cdff64b1a0723201f09e6d84f3fb3210bd68cafad4857b  Example publisher
+```
+
+**3. Create and sign the manifest.** Keep the manifest and signature outside the release directory.
+
+```
+$ robottrust manifest create release --release-id example-nav-stack --sequence 3 \
+      --version 0.3.0 --publisher-key ~/.kav/keys/robottrust-signing.pub
+manifest: robottrust-manifest.json (2 artifacts, 473 bytes)
+
+$ robottrust manifest sign robottrust-manifest.json --key ~/.kav/keys/robottrust-signing.key
+signature: robottrust-manifest.json.sig
+key_id: d7d76a28c589b86cb3cdff64b1a0723201f09e6d84f3fb3210bd68cafad4857b
+```
+
+**4. Verify.** The command prints one spec §7.3 JSON object and exits 0 (ACCEPT), 1 (REJECT) or 2 (usage error, no verdict).
+
+```
+$ robottrust verify release --manifest robottrust-manifest.json \
+      --signature robottrust-manifest.json.sig --trust-root trust-root.json --strict
+{"detail": "all checks passed", "key_id": "d7d76a28…857b", "key_label": "Example publisher",
+ "manifest_sha256": "41a77fc7…98ef", "path": null, "reason": "OK",
+ "release_id": "example-nav-stack", "release_seq": 3, "verdict": "ACCEPT"}
+# exit 0
+
+$ printf 'rate: 99\n' > release/config/params.yaml               # tamper, same length
+$ robottrust verify release --manifest robottrust-manifest.json \
+      --signature robottrust-manifest.json.sig --trust-root trust-root.json
+{"detail": "SHA-256 differs from manifest", ..., "path": "config/params.yaml",
+ "reason": "ARTIFACT_DIGEST_MISMATCH", ..., "verdict": "REJECT"}
+# exit 1
+
+$ robottrust verify release ... --release-id example-nav-stack --min-sequence 4   # (file restored)
+{"detail": "release_seq 3 < minimum 4", ..., "reason": "ROLLBACK_DETECTED", ..., "verdict": "REJECT"}
+# exit 1
+
+$ robottrust verify release ... --min-sequence 4
+robottrust verify: usage error: min_release_seq requires expected_release_id
+# exit 2
+```
+
+| Command | Arguments | Exit codes |
+|---|---|---|
+| `keygen` | `[--out-dir DIR]` (default `~/.kav/keys`) `[--name NAME]` (default `robottrust-signing`) `[--allow-in-repo]` | 0 ok · 1 refused · 2 usage |
+| `trust-root` | `PUB... [--label L ...] [-o trust-root.json] [--force]` | 0 · 1 · 2 |
+| `manifest create` | `RELEASE_DIR --release-id ID --sequence N --version V --publisher-key PUB [--created T] [-o robottrust-manifest.json] [--force]` | 0 · 1 · 2 |
+| `manifest sign` | `MANIFEST --key PRIVATE [-o MANIFEST.sig] [--force]` | 0 · 1 · 2 |
+| `verify` | `RELEASE_DIR --manifest M --signature S --trust-root T [--release-id ID] [--min-sequence N] [--strict]` | 0 ACCEPT · 1 REJECT (any reason code, including `IO_ERROR`) · 2 usage/internal |
+
+How the flags map to the spec: `--sequence` → `release_seq`, `--version` → `release_version`, and `--created` → `created` (default: now, UTC). On `verify`, `--release-id` → `expected_release_id`, and `--min-sequence` → `min_release_seq`, which requires `--release-id` (§7). Output files are never overwritten without `--force`.
+
+**What ACCEPT means.** The listed files, as read during verification, match a manifest signed by a key in *this* trust root. That covers C2 and C3 only. It is not remote attestation, says nothing about what is running, does not prove freshness unless you pass `--min-sequence`, and does not mean the software is safe.

@@ -1,5 +1,6 @@
 name: ci
 on: [push, pull_request]
+# Least privilege: read the repository, nothing else. No secrets are used by any job.
 permissions:
   contents: read
 jobs:
@@ -18,3 +19,58 @@ jobs:
       - run: pytest -q
       - name: Dry-run Day 001 graph (mock provider, no network)
         run: kav run tasks/day001.yaml --provider mock || test $? -eq 2
+
+  robottrust:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install RobotTrust (+ dev extras)
+        run: pip install -e "projects/robottrust[dev]"
+      - name: Capture environment
+        run: |
+          python --version
+          git rev-parse HEAD
+          pip freeze
+      - name: Console script is installed
+        run: robottrust --help
+      - name: RobotTrust test suite (unit + tests/adversarial)
+        working-directory: projects/robottrust
+        run: pytest -q -rsx
+      - name: RT-E001 (fails if any row misses its pre-declared expectation)
+        # --out keeps the tracked evidence file experiments/RT-E001/results.json untouched.
+        run: python experiments/RT-E001/run_experiment.py --out "$RUNNER_TEMP/rt-e001-results.json"
+      - name: RT-E001 locked rows and outcome fingerprint
+        env:
+          RESULTS: ${{ runner.temp }}/rt-e001-results.json
+          # Recorded in experiments/RT-E001/RT-E001.md (verdicts + reason codes; key-independent).
+          EXPECTED_FINGERPRINT: 068f9bd13cebcec17ef231fe51ca75c43eddbf0c70376ea6052fa41b78191513
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          s = json.load(open(os.environ["RESULTS"]))["summary"]
+          print(json.dumps(s, indent=2))
+          ok = (s["locked_rows_total"] > 0
+                and s["locked_rows_passed"] == s["locked_rows_total"]
+                and s["all_rows_passed"]
+                and not s["falsifying_scenarios"]
+                and s["outcome_fingerprint"] == os.environ["EXPECTED_FINGERPRINT"])
+          sys.exit(0 if ok else 1)
+          EOF
+      - name: Repository secret hygiene
+        run: python -m pytest -q tests/test_repo_hygiene.py
+      - name: Keep RT-E001 results from this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rt-e001-results-py${{ matrix.python }}
+          path: ${{ runner.temp }}/rt-e001-results.json
+          if-no-files-found: ignore

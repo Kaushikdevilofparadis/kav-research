@@ -80,6 +80,16 @@ tasks:
       results and exit codes (0 accept, 1 reject, 2 usage/error). keygen writes the private key
       with 0600 permissions outside the repo by default. Include runnable usage examples.
 
+  - id: H2-research-agenda
+    agent: "05"
+    title: Rank unresolved research questions after the literature map
+    depends_on: [H2-literature-plan, H2-first-principles]
+    instructions: |
+      Using the literature map and first-principles decomposition, propose 3–5 candidate
+      research questions where KAV could make an original, verifiable contribution within the
+      90-day campaign. Each: novelty check against retrieved sources, testable hypothesis,
+      evidence cost, commercial relevance, kill criterion. Write research/agenda.md.
+
   # ---------------- Hour 03: experiment + independent evaluation ----------------
 
   - id: H3-experiment-harness
@@ -103,6 +113,14 @@ tasks:
       ambiguity, rollback/replay, path traversal and symlinks, verify-to-execute (TOCTOU) gaps,
       runtime compromise, revocation limits, and overclaiming. Each finding: severity,
       reproduction or scenario, required change. Use the evaluations template.
+
+  - id: H3-infrastructure
+    agent: "10"
+    title: Make RobotTrust reproducible in CI
+    depends_on: [H2-cli]
+    instructions: |
+      Package projects/robottrust (pyproject), add its tests to CI, ensure a fresh clone can
+      install and run all tests with documented commands, and keep secret-hygiene checks green.
 
   - id: H3-scientific-review
     agent: "13"

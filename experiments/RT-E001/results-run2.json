@@ -1,0 +1,573 @@
+{
+  "experiment": "RT-E001",
+  "hypothesis": "RT-H001",
+  "started_utc": "2026-12-01T16:33:39Z",
+  "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+  "environment": {
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 2,
+    "cryptography": "50.0.1",
+    "openssl": "OpenSSL 4.0.2 25 Aug 2026",
+    "software_version": "robottrust 0.1.0",
+    "git_commit": "41e245147e71d4128929f553abf3aeb44a8a0d1c",
+    "git_dirty": true,
+    "code_under_test": {
+      "aggregate_sha256": "3e0a7d2ba8a44c9151933e8836ad376511e1e5b6aaae5431cf34b1b8bf1a030d",
+      "files": {
+        "projects/robottrust/src/robottrust/__init__.py": "9b06f322e391b8042f3c67f4015906077af4389dc2a4defc8dcfb0e9a6454fd1",
+        "projects/robottrust/src/robottrust/canonical.py": "b67bb3db6fc641eb0ac20f7c6370b0f41ba4f6fec453a1bda8f2eb9b6d8d4051",
+        "projects/robottrust/src/robottrust/cli.py": "d0b8a1ebd1f062da7c7b7c58e2b6c0ac8052c552db165c921bda681710076440",
+        "projects/robottrust/src/robottrust/crypto.py": "082d8fa57a74c72519886b60d9aa64a6762607524d8412298471ea84eb76a9f7",
+        "projects/robottrust/src/robottrust/manifest.py": "9423b8ca7cbe829b01d394d5d97932d0d18cc902f108e7a2da6661a863fff44c",
+        "projects/robottrust/src/robottrust/verify.py": "05d577d872c16044188f0245333ef1698bc96ef47aa2cb1630fddebf990f4357",
+        "experiments/RT-E001/run_experiment.py": "81617023455945fb286a8d4d8922a57a43c68fbe20b78d0f2a5b5cd974368cb9",
+        "experiments/fixtures/generate_fixture.py": "6766e6a5f7ed030cc9161c85874be54980f48d417931583102362936f0071fdb"
+      }
+    }
+  },
+  "timing_caveat": "Single machine, single process, warm page cache, shared cloud VM. Timings are descriptive only and support no performance claim.",
+  "fixture": {
+    "generator": "experiments/fixtures/generate_fixture.py",
+    "seed": "kav-rt-e001-fixture-v1",
+    "files": 25,
+    "total_bytes": 1643200,
+    "fixture_digest": "c8a352518653152c8095aa730a574f901e131a04ed4c3f17117828c831d84c80",
+    "fixture_digest_matches_readme": true,
+    "old_release_seed": "kav-rt-e001-fixture-v0.0.9",
+    "old_release_fixture_digest": "47fc28546d03297a11f3f1f643a62fb944076505c833ee14c8d1446a1b17ef18"
+  },
+  "keys": {
+    "note": "Fresh Ed25519 keys generated per execution in a temp dir and deleted at exit. Only public key_ids are recorded.",
+    "publisher_key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+    "attacker_key_id": "dcb00121d4b0e1eff8e0ba99a025af011d6549996eee98cec5561115ca166920"
+  },
+  "authentic_manifest": {
+    "bytes": 4316,
+    "sha256": "3141f2505d82f059294381d3b0bf3ddc49895f1cedbfa2bb808c86838cac9b77",
+    "artifacts": 25
+  },
+  "prediction": {
+    "source": "research/hypotheses/RT-H001.md (locked, founder-signed 2026-12-01)",
+    "text": "Tests 1 accept; tests 2-9 reject; test 10 accepts.",
+    "prediction_digest": "11138ab0ce3daec2625315fe1185bf097546af7213caa26b4ff5e4d3017032d7"
+  },
+  "summary": {
+    "scenarios_run": 12,
+    "locked_rows_passed": 11,
+    "locked_rows_total": 11,
+    "all_rows_passed": true,
+    "reason_codes_matching_spec": 12,
+    "falsifying_scenarios": [],
+    "outcome_fingerprint": "068f9bd13cebcec17ef231fe51ca75c43eddbf0c70376ea6052fa41b78191513"
+  },
+  "results": [
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "1",
+      "test": "Original artifacts + authentic manifest",
+      "covered_by_locked_prediction": true,
+      "input": "Unmodified 25-file fixture, authentic manifest and signature, trust root holding the publisher key.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "ACCEPT",
+      "expected_code_from_spec": "OK",
+      "actual": "ACCEPT",
+      "actual_reason_code": "OK",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 2.788,
+        "min": 2.573,
+        "max": 3.273,
+        "samples": [
+          3.273,
+          2.788,
+          2.641,
+          2.573,
+          2.943
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "ACCEPT",
+        "reason": "OK",
+        "detail": "all checks passed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": "kav-demo-robot",
+        "release_seq": 2,
+        "manifest_sha256": "3141f2505d82f059294381d3b0bf3ddc49895f1cedbfa2bb808c86838cac9b77"
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "2",
+      "test": "Modified artifact",
+      "covered_by_locked_prediction": true,
+      "input": "Flipped bit 0 of byte 1000 in install/kav_demo_base/lib/kav_demo_base/base_controller_node (simulated C++ controller binary). Size unchanged. Manifest and signature untouched.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT",
+      "actual_reason_code": "ARTIFACT_DIGEST_MISMATCH",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 1.658,
+        "min": 1.396,
+        "max": 1.795,
+        "samples": [
+          1.658,
+          1.795,
+          1.665,
+          1.413,
+          1.396
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "ARTIFACT_DIGEST_MISMATCH",
+        "detail": "SHA-256 differs from manifest",
+        "path": "install/kav_demo_base/lib/kav_demo_base/base_controller_node",
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": "kav-demo-robot",
+        "release_seq": 2,
+        "manifest_sha256": "3141f2505d82f059294381d3b0bf3ddc49895f1cedbfa2bb808c86838cac9b77"
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "3",
+      "test": "Modified manifest (original signature kept)",
+      "covered_by_locked_prediction": true,
+      "input": "Manifest edited (release_seq 2 -> 99) and re-serialized canonically; original signature file kept. Artifacts untouched.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "SIGNATURE_INVALID",
+      "actual": "REJECT",
+      "actual_reason_code": "SIGNATURE_INVALID",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.5,
+        "min": 0.406,
+        "max": 0.823,
+        "samples": [
+          0.823,
+          0.724,
+          0.5,
+          0.406,
+          0.489
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "SIGNATURE_INVALID",
+        "detail": "Ed25519 verification failed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "4",
+      "test": "Modified artifact + recalculated (unsigned) hash in manifest",
+      "covered_by_locked_prediction": true,
+      "input": "Raised max_linear_velocity 0.8 -> 9.9 in install/kav_demo_bringup/share/kav_demo_bringup/config/robot_params.yaml (same length), then rebuilt the manifest with the recomputed SHA-256 and the trusted publisher_key_id. Original signature kept (attacker has no private key).",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "SIGNATURE_INVALID",
+      "actual": "REJECT",
+      "actual_reason_code": "SIGNATURE_INVALID",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.445,
+        "min": 0.421,
+        "max": 0.517,
+        "samples": [
+          0.517,
+          0.446,
+          0.421,
+          0.445,
+          0.439
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "SIGNATURE_INVALID",
+        "detail": "Ed25519 verification failed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "5",
+      "test": "Manifest signed with an untrusted key",
+      "covered_by_locked_prediction": true,
+      "input": "Same config tamper as test 4, but the attacker builds a well-formed manifest naming their own key and signs it with a freshly generated attacker Ed25519 key that is not in the trust root.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "KEY_UNTRUSTED",
+      "actual": "REJECT",
+      "actual_reason_code": "KEY_UNTRUSTED",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.288,
+        "min": 0.267,
+        "max": 0.354,
+        "samples": [
+          0.354,
+          0.295,
+          0.277,
+          0.267,
+          0.288
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "KEY_UNTRUSTED",
+        "detail": "signature key_id is not in the trust root",
+        "path": null,
+        "key_id": null,
+        "key_label": null,
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "6",
+      "test": "Missing artifact",
+      "covered_by_locked_prediction": true,
+      "input": "Deleted firmware/motor_controller_fw-0.1.0.bin (simulated MCU firmware). Manifest and signature untouched.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "ARTIFACT_MISSING",
+      "actual": "REJECT",
+      "actual_reason_code": "ARTIFACT_MISSING",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.996,
+        "min": 0.976,
+        "max": 1.148,
+        "samples": [
+          1.148,
+          0.996,
+          1.025,
+          0.976,
+          0.985
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "ARTIFACT_MISSING",
+        "detail": "listed artifact does not exist",
+        "path": "firmware/motor_controller_fw-0.1.0.bin",
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": "kav-demo-robot",
+        "release_seq": 2,
+        "manifest_sha256": "3141f2505d82f059294381d3b0bf3ddc49895f1cedbfa2bb808c86838cac9b77"
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "7",
+      "test": "Invalid signature",
+      "covered_by_locked_prediction": true,
+      "input": "Changed one hex character (offset 150) of the Ed25519 signature value in the detached signature file; the file still matches the section 6.1 format. Manifest and artifacts untouched.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "SIGNATURE_INVALID",
+      "actual": "REJECT",
+      "actual_reason_code": "SIGNATURE_INVALID",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.43,
+        "min": 0.406,
+        "max": 0.558,
+        "samples": [
+          0.558,
+          0.445,
+          0.406,
+          0.43,
+          0.41
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "SIGNATURE_INVALID",
+        "detail": "Ed25519 verification failed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "8a",
+      "test": "Malformed manifest (attacker-supplied, original signature kept)",
+      "covered_by_locked_prediction": true,
+      "input": "Manifest truncated by one byte (invalid JSON); original signature kept. Models an attacker-supplied malformed manifest.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "SIGNATURE_INVALID",
+      "actual": "REJECT",
+      "actual_reason_code": "SIGNATURE_INVALID",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.426,
+        "min": 0.41,
+        "max": 0.507,
+        "samples": [
+          0.507,
+          0.498,
+          0.41,
+          0.426,
+          0.411
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "SIGNATURE_INVALID",
+        "detail": "Ed25519 verification failed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "8b",
+      "test": "Malformed manifest signed by the trusted key (reaches the parser)",
+      "covered_by_locked_prediction": true,
+      "input": "Manifest truncated by one byte (invalid JSON) and signed by the TRUSTED key with the signer's safety checks bypassed. Models a publisher-side error and exercises the strict parser (V6), which sits behind the signature check.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "MANIFEST_MALFORMED",
+      "actual": "REJECT",
+      "actual_reason_code": "MANIFEST_MALFORMED",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.47,
+        "min": 0.447,
+        "max": 0.569,
+        "samples": [
+          0.569,
+          0.544,
+          0.447,
+          0.47,
+          0.447
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "MANIFEST_MALFORMED",
+        "detail": "strict JSON parse failed: Expecting ',' delimiter: line 1 column 4316 (char 4315)",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "9",
+      "test": "Missing trusted public key / trust root",
+      "covered_by_locked_prediction": true,
+      "input": "Trust-root file deleted: the verifier has no trusted public key. Manifest, signature and artifacts untouched.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "TRUST_ROOT_MISSING",
+      "actual": "REJECT",
+      "actual_reason_code": "TRUST_ROOT_MISSING",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 0.004,
+        "min": 0.003,
+        "max": 0.015,
+        "samples": [
+          0.015,
+          0.005,
+          0.004,
+          0.003,
+          0.003
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "TRUST_ROOT_MISSING",
+        "detail": "trust root file not found",
+        "path": null,
+        "key_id": null,
+        "key_label": null,
+        "release_id": null,
+        "release_seq": null,
+        "manifest_sha256": null
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "10",
+      "test": "Replay of an older authentic release (no rollback policy)",
+      "covered_by_locked_prediction": true,
+      "input": "Current release is seq 2 (0.1.0). Attacker delivers the older authentic release in full: fixture regenerated with seed 'kav-rt-e001-fixture-v0.0.9', release_seq 1, release_version 0.0.9, signed earlier by the same trusted key. No rollback policy supplied.",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "ACCEPT",
+      "expected_code_from_spec": "OK",
+      "actual": "ACCEPT",
+      "actual_reason_code": "OK",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 2.813,
+        "min": 2.763,
+        "max": 3.019,
+        "samples": [
+          3.019,
+          3.001,
+          2.813,
+          2.763,
+          2.778
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "ACCEPT",
+        "reason": "OK",
+        "detail": "all checks passed",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": "kav-demo-robot",
+        "release_seq": 1,
+        "manifest_sha256": "e7b0698bd821dde36570920ee98a76695b9e5b023cf505a1dca2ab20bafa0bdb"
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    },
+    {
+      "experiment": "RT-E001",
+      "hypothesis": "RT-H001",
+      "scenario": "10b",
+      "test": "Replay of an older authentic release with min_release_seq=2 (EXTENSION, not part of the locked prediction)",
+      "covered_by_locked_prediction": false,
+      "input": "Same replayed older release as test 10, verified with a rollback floor (expected_release_id='kav-demo-robot', min_release_seq=2).",
+      "operation": "robottrust.verify.verify_release(trust-root.json, robottrust-manifest.json, robottrust-manifest.json.sig, artifacts/, strict=False, expected_release_id='kav-demo-robot', min_release_seq=2)",
+      "command": "PYTHONPATH=projects/robottrust/src python3 experiments/RT-E001/run_experiment.py",
+      "expected": "REJECT",
+      "expected_code_from_spec": "ROLLBACK_DETECTED",
+      "actual": "REJECT",
+      "actual_reason_code": "ROLLBACK_DETECTED",
+      "pass": true,
+      "code_matches_spec": true,
+      "stable_across_repeats": true,
+      "time_ms": {
+        "median": 1.035,
+        "min": 0.988,
+        "max": 1.169,
+        "samples": [
+          1.169,
+          1.039,
+          0.988,
+          1.035,
+          1.023
+        ],
+        "method": "time.perf_counter around verify_release, 5 sequential calls on the same mutated tree, median reported; includes reading and hashing ~1.6 MB from the OS page cache"
+      },
+      "evidence": {
+        "verdict": "REJECT",
+        "reason": "ROLLBACK_DETECTED",
+        "detail": "release_seq 1 < minimum 2",
+        "path": null,
+        "key_id": "bb58836de2c6aa9b79e360f507a2e2775806e61a198bde225f94154a907bcefa",
+        "key_label": "RT-E001 throwaway publisher key",
+        "release_id": "kav-demo-robot",
+        "release_seq": 1,
+        "manifest_sha256": "e7b0698bd821dde36570920ee98a76695b9e5b023cf505a1dca2ab20bafa0bdb"
+      },
+      "limitations": "Simulated fixture on a single machine; library-level call (no CLI); says nothing about runtime state, hardware attestation, key compromise or safe behaviour."
+    }
+  ]
+}

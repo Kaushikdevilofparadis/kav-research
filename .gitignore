@@ -16,7 +16,15 @@ runs/*
 __pycache__/
 *.pyc
 .venv/
+venv/
 *.egg-info/
 .pytest_cache/
 build/
 dist/
+
+# experiment scratch output. Tracked evidence (experiments/*/results*.json) is NOT ignored.
+experiments/**/scratch/
+experiments/**/*.tmp.json
+.tox/
+.coverage
+htmlcov/

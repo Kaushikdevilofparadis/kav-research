@@ -1,0 +1,298 @@
+# KAV Research literature map. Owner: Agent 02 (Literature Researcher).
+# Produced in run day001-live (task H2-literature-plan), 2026-12-01.
+# Every entry below was retrieved (WebFetch) in that run. Summaries are paraphrases.
+# Conventions used in this file:
+#   published: YYYY-MM-DD where the source states a day; "YYYY-MM" or "YYYY" where it only
+#              states month/year; null where the retrieved page gave no date.
+#   read_by:   "02/day001-live" = the page/document text was fetched and read (sometimes only
+#              part of it; see "RETRIEVAL:" in limitations). Machine-summarised fetch, not a
+#              human close reading — claims_reviewed_by is still null.
+#   Charter categories: C1 identity, C2 artifact integrity, C3 release authenticity,
+#   C4 hardware-rooted attestation, C5 runtime integrity, C6 credential lifecycle,
+#   C7 authorization, C8 operational safety.
+
+- id: L-001
+  source: "National Institute of Standards and Technology. FIPS PUB 180-4, Secure Hash Standard (SHS). August 2015. doi:10.6028/NIST.FIPS.180-4"
+  url: "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  type: spec
+  published: 2015-08-04
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Standardises the SHA family (incl. SHA-256) of hash functions producing message digests; comparing a stored digest with a recomputed one detects alteration."
+  mechanism: "Iterated compression-function hash producing a fixed-length digest of an arbitrary-length message."
+  limitations: "A digest detects change only relative to a digest you already trust; it says nothing about who produced the bytes or whether they are current. RETRIEVAL: landing page read, not the full PDF. The page notes NIST decided (2023-03-07) to revise the standard; revision status not checked."
+  relevance: "C2 (artifact integrity) only. RobotTrust v0.1 step 1 (SHA-256 fingerprint) is a direct use of this established standard, not a KAV contribution."
+  open_questions: ["What does the planned FIPS 180-4 revision change, if anything, for SHA-256 users?"]
+
+- id: L-002
+  source: "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032 (Informational, IRTF), January 2017. doi:10.17487/RFC8032"
+  url: "https://www.rfc-editor.org/rfc/rfc8032"
+  type: rfc
+  published: "2017-01"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Specifies EdDSA incl. Ed25519: deterministic signatures (no per-signature randomness), 32-byte public/private keys, 64-byte signatures, ~128-bit security."
+  mechanism: "Schnorr-style signatures over twisted Edwards curves; verification rejects S >= L (non-malleable); cofactored verification equation, with cofactorless check described as sufficient but not required."
+  limitations: "Informational, not Standards Track. The cofactored/cofactorless allowance means different libraries can disagree on edge-case signature validity; reference code is not side-channel hardened. Provides no key distribution, revocation or freshness."
+  relevance: "C3 (release authenticity) as a primitive; C1 when a key is used as an identity. RobotTrust v0.1 steps 3-5 use this established primitive."
+  open_questions: ["Which verification variant does pyca/cryptography implement, and should the manifest spec pin it for cross-implementation verifiers?"]
+
+- id: L-003
+  source: "D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280 (Proposed Standard), May 2008. doi:10.17487/RFC5280"
+  url: "https://www.rfc-editor.org/rfc/rfc5280"
+  type: rfc
+  published: "2008-05"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Profiles X.509 v3 certificates and v2 CRLs for the Internet and defines certification path validation from an end-entity certificate to a trust anchor."
+  mechanism: "CA-signed certificates binding names to public keys; chains validated by name chaining, signatures, validity periods and extensions; revocation via periodically issued signed CRLs (OCSP mentioned as alternative)."
+  limitations: "Revocation is only as timely as the CRL schedule; profile does not mandate CRL issuance. Binds keys to names, not to software state or authorisation. RETRIEVAL: first ~100k of ~400k chars read; Section 6 algorithm detail not read. Updated by later RFCs (not reviewed)."
+  relevance: "C1 (binding keys to machine names), C6 (validity periods, revocation). RobotTrust v0.1 uses a configured trusted public key list instead of PKI — a deliberate simplification with no revocation (C6 gap)."
+  open_questions: ["Is X.509 the right identity layer for robots across organisations, or are raw keys + TUF-style root rotation sufficient?"]
+
+- id: L-004
+  source: "Trusted Computing Group. TPM 2.0 Library Specification; published as ISO/IEC 11889:2015 (per TCG announcement)."
+  url: "https://trustedcomputinggroup.org/tcg-tpm-2-0-library-specification-now-available-iso-iec/"
+  type: official-doc
+  published: "2015"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "TCG states the TPM is a standardised hardware root of trust that generates/stores keys, records platform measurements and supports attestation; TPM 2.0 Library is available as ISO/IEC 11889:2015."
+  mechanism: "Hardware-protected keys and measurement registers (PCRs) with signed quotes (mechanism details taken from L-008 and L-005, not from the library spec itself)."
+  limitations: "RETRIEVAL: only TCG landing/announcement pages were read (also https://trustedcomputinggroup.org/?p=41996); the Library Specification parts themselves were NOT opened. Version/revision of the current library spec UNVERIFIED. Announcement page is dated 2026-10-13 but refers to 2015 ISO availability — discrepancy unexplained."
+  relevance: "C4 (hardware-rooted attestation), C1 (hardware-protected identity keys). Out of scope for RobotTrust v0.1, which is purely software-level C2/C3."
+  open_questions: ["Which current TPM 2.0 Library revision should KAV reference? Need to open the spec PDF.", "What fraction of commercial robot compute modules ship a discrete or firmware TPM?"]
+
+- id: L-005
+  source: "Trusted Computing Group. TCG PC Client Platform Firmware Profile Specification, Family 2.0, Level 00, Version 1.06, Revision 52. 4 December 2023."
+  url: "https://trustedcomputinggroup.org/wp-content/uploads/PC-Client-Platform-Firmware-Profile-Version-1.06-Revision-52_pub.pdf"
+  type: spec
+  published: 2023-12-04
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Defines measured boot for PC-class platforms with TPM 2.0: chain of trust from the Core Root of Trust for Measurement, what is measured, how it is logged and which PCR/NV index receives it."
+  mechanism: "Each stage measures the next and extends the digest into TPM PCRs; events recorded in a crypto-agile event log (TCG_PCR_EVENT2 with multiple digest algorithms); PCRs validate the log, and PCR values can be compared to a Reference Integrity Manifest."
+  limitations: "Measured boot records; it is not by itself enforcement. PC-client scope (not ARM/embedded robot SoCs). RETRIEVAL: only first ~100k of ~500k chars read; PCR allocation table and Secure Boot/PCR7 detail NOT read. Strength of mechanisms explicitly out of the document's scope."
+  relevance: "C4. Shows what 'what did the root of trust measure at boot' means concretely; says nothing about C5 (post-boot runtime)."
+  open_questions: ["Which equivalent profile applies to ARM-based robot compute (e.g., TCG mobile/automotive profiles)? Not searched."]
+
+- id: L-006
+  source: "A. Regenscheid. Platform Firmware Resiliency Guidelines. NIST SP 800-193, May 2018. doi:10.6028/NIST.SP.800-193"
+  url: "https://csrc.nist.gov/pubs/sp/800/193/final"
+  type: spec
+  published: 2018-05-04
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Organises platform firmware security around three principles: protection against unauthorised change, detection of change, and secure rapid recovery."
+  mechanism: "Roots of trust for update, detection and recovery (named as topic; detail not read)."
+  limitations: "RETRIEVAL: abstract/landing page only; full PDF not read. Guidelines, not a protocol. Secure (enforcing) boot specifics such as UEFI Secure Boot were NOT retrieved in this run."
+  relevance: "C4/C5 boundary; framing for 'secure boot' (enforce) vs 'measured boot' (record, L-005)."
+  open_questions: ["Retrieve UEFI Secure Boot spec section and NIST SP 800-193 full text to separate verify-before-execute from measure-and-report."]
+
+- id: L-007
+  source: "H. Birkholz, D. Thaler, M. Richardson, N. Smith, W. Pan. Remote ATtestation procedureS (RATS) Architecture. RFC 9334 (Informational), January 2023. doi:10.17487/RFC9334"
+  url: "https://www.rfc-editor.org/rfc/rfc9334"
+  type: rfc
+  published: "2023-01"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Defines the vocabulary and roles for remote attestation: Attester, Verifier, Relying Party, Endorser, Reference Value Provider; Evidence vs Attestation Results; passport and background-check topologies."
+  mechanism: "Attester emits Evidence; Verifier appraises it against Endorsements, Reference Values and appraisal policy, producing Attestation Results; Relying Party applies its own policy. Freshness via signed timestamps, verifier nonces, or distributed epoch IDs."
+  limitations: "Architecture only — no wire formats or specific evidence. Freshness via timestamps requires trustworthy clocks; nonces require round trips and verifier state."
+  relevance: "C4/C5/C7. Gives KAV a ready-made cross-organisational vocabulary (passport model = machine carries a result to a foreign relying party). KAV must not describe signed-manifest verification as attestation in RATS terms — a signed manifest is a Reference Value / Endorsement-like input, not Evidence about the running machine."
+  open_questions: ["Is a RobotTrust manifest best modelled as a RATS Reference Value, and who is the Reference Value Provider across vendors/integrators?"]
+
+- id: L-008
+  source: "G. C. Fedorkow (Ed.), E. Voit, J. Fitzgerald-McKay. Remote Integrity Verification of Network Devices Containing Trusted Platform Modules. RFC 9683 (Informational), December 2024."
+  url: "https://www.rfc-editor.org/rfc/rfc9683.html"
+  type: rfc
+  published: "2024-12"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Concrete RATS profile for TPM-equipped network devices: IEEE 802.1AR DevID for device identity, separate TPM Attestation Key for quotes, measured-boot event logs appraised against supplier-signed Reference Integrity Manifests."
+  mechanism: "Verifier sends nonce; TPM returns signed PCR quote + event log; verifier recomputes PCRs from log and compares to signed RIMs (SWID/CoSWID); appraisal policy sets freshness threshold."
+  limitations: "Explicitly defers continuous in-memory runtime attestation; excludes multi-vendor embedded systems, sleep/hibernate, virtualisation/containers. DOI not shown on retrieved page (null)."
+  relevance: "C1+C4 combined, existing machine-trust infrastructure. Closest existing analogue to 'verifiable machine identity + boot integrity' — for routers, not robots. Its exclusions (multi-vendor embedded, runtime) are exactly where robots sit."
+  open_questions: ["Can the RFC 9683 pattern be applied to a multi-vendor robot (compute + motor controllers + sensors), which the RFC explicitly excludes?"]
+
+- id: L-009
+  source: "IEEE Std 802.1AR-2018, Secure Device Identity (with amendment IEEE Std 802.1AReg-2026). IEEE 802.1 Working Group page."
+  url: "https://1.ieee802.org/security/802-1ar/"
+  type: official-doc
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Standardises secure device identity credentials: IDevID (manufacturer-installed, globally unique, immutable) and LDevID (locally provisioned by an administrator, cryptographically bound to the device/IDevID)."
+  mechanism: "Device-bound private key with X.509 DevID certificate, usable with EAP and other authentication/provisioning protocols; 2018 revision added ECDSA P-384/SHA-384; 802.1AReg-2026 adds ML-DSA."
+  limitations: "RETRIEVAL: working-group page only; standard text (free via IEEE GET) not read. Publication date not shown on page (null). Identity only — says nothing about software state (C2-C5) or permission (C7)."
+  relevance: "C1 (machine identity) and C6 (provisioning). Directly addresses 'which machine is this?' at manufacture; the IDevID->LDevID split maps to manufacturer vs operator organisations."
+  open_questions: ["Do any robot OEMs ship 802.1AR IDevIDs today? Not searched."]
+
+- id: L-010
+  source: "Justin Samuel, Nick Mathewson, Justin Cappos, Roger Dingledine. Survivable Key Compromise in Software Update Systems. ACM CCS 2010, Chicago."
+  url: "https://theupdateframework.io/papers/survivable-key-compromise-ccs2010.pdf"
+  type: paper
+  published: "2010"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Introduces TUF. Shows that signing update content alone is insufficient: update systems must also protect timeliness (freeze attacks, incl. replay of old metadata) and repository consistency (mix-and-match), and must survive key compromise."
+  mechanism: "Role separation (root, targets, release/snapshot, timestamp) with separate keys; t-of-n threshold signatures; explicit revocation via signed root updates and implicit revocation via expiry; high-impact keys offline, exposed keys only for low-impact short-lived roles."
+  limitations: "Prototype integrations (RSA-only at the time); freeze protection bounded by expiry and depends on a trustworthy clock; does not detect key compromise, only limits it; metadata size scaling concerns. Paper groups attacks into three classes rather than the later named list (rollback etc. appear in the spec, L-011)."
+  relevance: "C3 + C6. PRIOR ART FLAG: the paper's core point is precisely RobotTrust v0.1's known gap — a single-key signed manifest verified against a trusted key does not defend against replay of an older authentic release (RT-E001 test 10), freeze, or key compromise."
+  open_questions: ["What is the trustworthy-time source for a robot offline for weeks (cf. Uptane L-012)?"]
+
+- id: L-011
+  source: "The Update Framework Specification, version 1.0.37 (last modified 8 October 2026)."
+  url: "https://theupdateframework.github.io/specification/latest/"
+  type: spec
+  published: 2026-10-08
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Normative TUF client/repository behaviour, defending against arbitrary installation, endless data, extraneous dependencies, fast-forward, indefinite freeze, mix-and-match, rollback and wrong-software attacks, and limiting key-compromise impact."
+  mechanism: "Targets metadata lists target file hashes and lengths and is signed by the targets role (with delegations); snapshot pins versions of all targets metadata; timestamp frequently re-signed; root lists keys/thresholds and rotates by N+1 chaining. Client: fixed update start time, monotonic version checks, expiry checks, hash/length checks of downloaded targets. Digests computed over a canonical form; key IDs are SHA-256 of canonical key."
+  limitations: "Detects but cannot prevent denial of service; freeze defence depends on clock; requires repository/role infrastructure. Format-agnostic beyond requiring canonicalisable/deterministic encoding."
+  relevance: "C2 + C3 + C6. PRIOR ART FLAG: RobotTrust v0.1 items 1-7 (per-artifact digest + length in a signed metadata document, verified against a configured trusted key, then actual file hashes/lengths checked) are functionally a single-role subset of TUF targets metadata. TUF additionally solves rollback/freeze/mix-and-match (RT-E001 test 10) and key rotation, which v0.1 does not."
+  open_questions: ["Should RobotTrust adopt TUF metadata (e.g., python-tuf) rather than a bespoke manifest format, and position its contribution elsewhere?"]
+
+- id: L-012
+  source: "Uptane Standard for Design and Implementation, version 2.1.0 (Uptane project, Joint Development Foundation / Linux Foundation)."
+  url: "https://uptane.org/docs/latest/standard/uptane-standard"
+  type: spec
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Adapts TUF to automotive OTA with many embedded ECUs: separate offline-keyed Image repository and online per-vehicle Director repository; Primary/Secondary ECUs with full or partial verification; signed vehicle version manifests reporting what each ECU runs."
+  mechanism: "Full verification cross-checks Director vs Image targets metadata (hashes, sizes, hardware IDs, release counters); version and expiry checks against secure/attested time defeat rollback/freeze; per-ECU version reports carry nonces/counters to prevent replay; hardware identifiers block wrong-hardware installs."
+  limitations: "Implementation guide, not a formal proof; no mandated metadata format. Out of scope: physical ECU tampering, malware in trusted packages, supply-chain compromise (defers to in-toto etc.), in-vehicle ECU message authentication. Constrained ECUs and long-offline vehicles (missed key rotations) are acknowledged problems. Publication date not shown (page footer 2025)."
+  relevance: "C2, C3, C6, partial C1 (ECU/vehicle IDs in manifests). PRIOR ART FLAG: the most direct analogue to robot OTA — a multi-controller physical machine updated across OEM/supplier boundaries. Vehicle version manifests are a signed self-report of installed software, adjacent to (but not) attestation."
+  open_questions: ["Which Uptane assumptions (single OEM Director, dealer infrastructure) break for robots whose integrator, OEM and operator are different organisations?"]
+
+- id: L-013
+  source: "Santiago Torres-Arias, Hammad Afzali, Trishank Karthik Kuppusamy, Reza Curtmola, Justin Cappos. in-toto: Providing farm-to-table guarantees for bits and bytes. 28th USENIX Security Symposium, 2019, pp. 1393-1410."
+  url: "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias"
+  type: paper
+  published: "2019"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Framework for cryptographically verifying that each supply-chain step (VCS, build, packaging) was performed as intended by authorised parties, end to end."
+  mechanism: "See L-014 (layouts, signed link metadata, artifact rules)."
+  limitations: "RETRIEVAL: USENIX abstract page only; paper PDF not read. Evaluation claims (30 historical compromises) taken from abstract, not checked."
+  relevance: "C2/C3 extended upstream to the build process. Complements, not replaces, release-delivery security (TUF)."
+  open_questions: []
+
+- id: L-014
+  source: "in-toto Specification, version 1.0.0, 2 June 2023 (in-toto project, GitHub in-toto/docs)."
+  url: "https://raw.githubusercontent.com/in-toto/docs/master/in-toto-spec.md"
+  type: spec
+  published: 2023-06-02
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Normative layout/link model: a project owner signs a layout (steps, authorised functionary keys, thresholds, artifact rules, inspections, expiry); functionaries sign link metadata recording materials/products by hash."
+  mechanism: "Client verifies layout signature with a pre-trusted owner key, checks expiry, verifies link signatures/thresholds per step, applies ordered artifact rules (MATCH/ALLOW/DISALLOW/REQUIRE/CREATE/DELETE/MODIFY), then runs inspections."
+  limitations: "States it does not inherently protect against replay of older, unexpired layouts and recommends TUF to bootstrap trust; does not define delivery/rollback; assumes non-colluding functionaries; bit-level integrity only (not permissions/timestamps); does not judge whether a layout is good."
+  relevance: "C2/C3 (provenance). PRIOR ART FLAG: same rollback gap as RobotTrust v0.1, explicitly acknowledged by in-toto itself — confirms that 'signed metadata verified against a trusted key' is a known pattern with a known freshness gap."
+  open_questions: []
+
+- id: L-015
+  source: "Sigstore: Software Signing for Everybody. ACM, pp. 2353-2367, Los Angeles CA (ISBN 9781450394505); NSF PAR record 10470793. Authors not shown on retrieved record."
+  url: "https://par.nsf.gov/biblio/10470793"
+  type: paper
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Proposes making signing usable at scale by binding signatures to existing OIDC identities, using ephemeral signing keys, and publishing signatures/identity bindings in transparency logs; reports >2.2M signatures (abstract claim)."
+  mechanism: "ACME-like OIDC flow to obtain a certificate for an ephemeral key; artifact and identity transparency logs."
+  limitations: "RETRIEVAL: ACM DL page (dl.acm.org/doi/10.1145/3548606.3560596) failed to load; only the NSF PAR abstract record was read. Authors, venue name (believed CCS 2022) and DOI are UNVERIFIED and left out. Full paper not read."
+  relevance: "C3 (release authenticity) + C6 (avoids long-lived key revocation via short-lived certs)."
+  open_questions: ["Confirm authors/venue/DOI from ACM DL or the paper PDF."]
+
+- id: L-016
+  source: "Sigstore Documentation: Security Model."
+  url: "https://docs.sigstore.dev/security"
+  type: official-doc
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Describes Sigstore's deployed trust model: Fulcio issues short-lived code-signing certs embedding OIDC identity+issuer; Rekor append-only Merkle log with signed timestamps; root of trust distributed via TUF after a public key ceremony."
+  mechanism: "Verifier checks the artifact was signed while the cert was valid (via log timestamp); clients must not trust certs absent from the log, so mis-issuance (compromised OIDC account or Fulcio) becomes detectable."
+  limitations: "Detection depends on someone monitoring the logs; Fulcio does not monitor for you. Offline verification not covered on this page. Proves who signed (an identity), not that the identity was authorised to release for a given machine."
+  relevance: "C3, C6. PRIOR ART FLAG: Sigstore already solves signer key management/revocation for releases; and itself relies on TUF for its own trust root. KAV should not present signer identity binding as novel."
+  open_questions: ["Can a robot in the field verify Sigstore bundles offline with a stale trust root, and for how long?"]
+
+- id: L-017
+  source: "SLSA (Supply-chain Levels for Software Artifacts) Specification v1.2, Build: Track Basics (status: Approved). OpenSSF."
+  url: "https://slsa.dev/spec/v1.2/build-track-basics"
+  type: spec
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Graded build-integrity levels: L1 provenance exists (forgeable), L2 hosted platform signs provenance (post-build tamper), L3 hardened isolated builds with signing secrets unreachable by build steps (in-build tamper)."
+  mechanism: "Build platform generates provenance; consumers verify provenance authenticity and contents against expectations."
+  limitations: "Ecosystems define implementation details; build track does not address source (separate Source Track in v1.2), dependencies, deployment or runtime. Also read retired v1.0 levels page (https://slsa.dev/spec/v1.0/levels) — v1.2 is current."
+  relevance: "C2/C3 upstream of release. Out of RobotTrust v0.1 scope but defines what 'trustworthy build' would mean for a robot artifact."
+  open_questions: []
+
+- id: L-018
+  source: "SPDX Specification 3.0.1. The Linux Foundation and its contributors."
+  url: "https://spdx.github.io/spdx-spec/v3.0.1/"
+  type: spec
+  published: null
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Open standard data model for SBOMs: core, software (files, packages, snippets), security (vulnerability/VEX assessments), build, AI and dataset areas; integrity elements such as Hash and IntegrityMethod."
+  mechanism: "Typed element/relationship graph describing components and their relationships."
+  limitations: "Describes composition; the retrieved page does not define authenticity/signing — an SBOM must be signed by other means to be trusted. ISO/IEC 5962 relation not confirmed on page. Release date not shown."
+  relevance: "C2 (what is in the artifact), adjacent to C3 only if signed. A robot release manifest could reference an SBOM but an SBOM is not a trust mechanism by itself."
+  open_questions: []
+
+- id: L-019
+  source: "CycloneDX Specification 1.7 (ECMA-424), OWASP Foundation and Ecma International TC54. Released 2025-10-21."
+  url: "https://cyclonedx.org/specification/overview/"
+  type: spec
+  published: 2025-10-21
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "BOM standard covering software, hardware (HBOM), services and cryptographic assets; vulnerability/VEX model; declarations with claims, evidence and attestations; signable annotations/declarations."
+  mechanism: "Object model serialised as JSON/XML/Protobuf with registered media types."
+  limitations: "Page does not specify the signature format details. A BOM's 'attestation' is a conformance declaration, not RATS remote attestation — terminology collision KAV must avoid."
+  relevance: "C2; HBOM is relevant to multi-component robots. Not C4."
+  open_questions: []
+
+- id: L-020
+  source: "Object Management Group. DDS Security (DDS-SECURITY), version 1.2 (formal), February 2026. Earlier: 1.0 Aug 2016, 1.1 Jul 2018."
+  url: "https://omg.org/spec/DDS-SECURITY"
+  type: spec
+  published: "2026-02"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Defines the security model and Service Plugin Interface for DDS implementations plus builtin plugin implementations; normative XSDs for access-control governance and permissions documents."
+  mechanism: "Pluggable authentication, access control and cryptographic SPIs invoked by the DDS middleware (plugin names/details taken from L-021, not from the OMG spec text)."
+  limitations: "RETRIEVAL: OMG spec landing pages only (also /1.2/Beta1); the spec PDF was NOT read. Secures participant identity and pub/sub messaging; nothing about which software the participant is running."
+  relevance: "C1 (participant identity), C7 (topic-level permissions). Not C2-C5."
+  open_questions: ["Read the formal 1.2 PDF for builtin plugin details and revocation handling."]
+
+- id: L-021
+  source: "Kyle Fazzari. ROS 2 DDS-Security integration. ROS 2 Design article, written 2019-07, last modified 2020-07."
+  url: "https://design.ros2.org/articles/ros2_dds_security.html"
+  type: official-doc
+  published: "2019-07"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Defines SROS 2: ROS 2 uses the DDS-Security builtin Authentication (PKI-DH, X.509), Access Control (signed governance/permissions XML) and Cryptographic (AES-GCM-GMAC) plugins, with per-enclave keystores and Identity/Permissions CAs."
+  mechanism: "Each process/enclave holds a CA-signed certificate and signed permissions file; ROS_SECURITY_ENABLE turns security on; ROS_SECURITY_STRATEGY=Enforce fails closed."
+  limitations: "Off by default; default 'permissive' strategy silently runs without security if files are missing; Logging and Data Tagging plugins unused; tooling partly aspirational in the doc. Design article, may lag current ROS 2 releases."
+  relevance: "C1 and C7 inside a single robot/fleet domain. Gap relevant to KAV: SROS 2 authenticates and authorises nodes but carries no evidence of the node's software integrity (C2-C5); the two layers are not linked."
+  open_questions: ["How often is SROS 2 deployed in Enforce mode in practice? (H: rarely — unverified)"]
+
+- id: L-022
+  source: "A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785 (Informational, Independent Stream), June 2020. doi:10.17487/RFC8785"
+  url: "https://www.rfc-editor.org/rfc/rfc8785"
+  type: rfc
+  published: "2020-06"
+  retrieved: 2026-12-01
+  read_by: "02/day001-live"
+  contribution: "Deterministic, hashable UTF-8 serialisation of JSON so hashing/signing is repeatable."
+  mechanism: "Input restricted to I-JSON; no whitespace; ECMAScript string escaping and number serialisation; object keys sorted recursively by UTF-16 code units; array order preserved."
+  limitations: "Informational, not Standards Track; numbers beyond IEEE-754 double must be strings; no Unicode normalisation; lone surrogates/NaN/Infinity must error; dependent on ECMAScript number rules. Sorting by UTF-8 bytes (e.g., naive Python sort_keys on non-ASCII keys) can diverge."
+  relevance: "C2/C3 — directly relevant to RobotTrust v0.1 step 4 (sign canonical manifest bytes) and the docs/manifest-spec.md requirement. Established scheme; KAV should cite or adopt it rather than invent a canonical form. Note TUF (L-011) uses its own 'canonical JSON', which is not JCS."
+  open_questions: ["Adopt JCS, TUF canonical JSON, or avoid JSON canonicalisation entirely by signing the exact transmitted bytes (e.g., DSSE-style envelope)? DSSE not retrieved this run."]

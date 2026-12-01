@@ -94,6 +94,24 @@ def cmd_approve(args, root):
     return 0
 
 
+def cmd_record(args, root):
+    """Record a task executed outside kavos (e.g. a tool-using agent session) as evidence."""
+    import datetime as dt
+    run_dir = root / "runs" / args.run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "run": args.run_id, "event": "external_task_" + args.status, "task": args.task_id,
+        "agent": args.agent.zfill(2), "provider": args.executor, "model": args.model,
+        "total_tokens": args.tokens, "duration_s": args.duration, "tool_calls": args.tool_calls,
+        "outputs": args.output or [], "note": args.note,
+    }
+    with (run_dir / "log.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry) + "\n")
+    print(json.dumps(entry))
+    return 0
+
+
 def cmd_env(args, root):
     import cryptography
     import yaml
@@ -133,6 +151,20 @@ def main(argv=None) -> int:
     p.add_argument("--by", default="founder")
     p.add_argument("--note", default="")
     p.set_defaults(func=cmd_approve)
+
+    p = sub.add_parser("record", help="log a task executed by an external agent session")
+    p.add_argument("run_id")
+    p.add_argument("task_id")
+    p.add_argument("--agent", required=True)
+    p.add_argument("--executor", required=True, help="e.g. claude-agent-tool")
+    p.add_argument("--model", default=None)
+    p.add_argument("--status", default="completed", choices=["completed", "failed", "partial"])
+    p.add_argument("--tokens", type=int, default=None)
+    p.add_argument("--duration", type=float, default=None)
+    p.add_argument("--tool-calls", type=int, default=None)
+    p.add_argument("--output", action="append")
+    p.add_argument("--note", default="")
+    p.set_defaults(func=cmd_record)
 
     p = sub.add_parser("env", help="print environment for experiment records")
     p.set_defaults(func=cmd_env)

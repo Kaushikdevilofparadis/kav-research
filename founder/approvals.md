@@ -7,7 +7,9 @@ Gates are defined in `AGENTS.md` §5. Machine-readable approvals for orchestrate
 | 2026-12-01 | G5 | ADR-0002 licence (Apache-2.0 / CC BY 4.0) | **pending** | |
 | 2026-12-01 | G3 | Token budgets in `config/models.yaml`, model prices | **pending** | prices unfilled |
 | 2026-12-01 | — | Research charter v0.1 | **pending** | |
-| 2026-12-01 | — | RT-H001 statement + falsification criteria | **pending** | sign before RT-E001 runs |
+| 2026-12-01 | G4 | RT-H001 statement + prediction | **approved** | signed via chat 21:4x IST before RT-E001 ran |
+| 2026-12-01 | G6 | Pilot offer draft (agent 16) | **approved (draft only)** | price unvalidated |
+| 2026-12-01 | G1 | Social post drafts (agent 18) | **approved (draft only)** | nothing posted |
 
 ## Open items needing your decision
 1. Approve or change the licence (ADR-0002).

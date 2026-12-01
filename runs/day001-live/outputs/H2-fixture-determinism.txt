@@ -1,0 +1,40 @@
+# H2-ros2-landscape determinism check, 2026-12-01T16:17:28Z, Python 3.13.18, Linux 6.18.44-fc-v1045
+## run A listing
+# KAV RT-E001 simulated ROS 2 release fixture v1
+# target: /tmp/fxA
+# seed: kav-rt-e001-fixture-v1
+0644    196608 e812e3f3cc36de9af1ce4446e934495e5cf3201b9d0e53b33bee30b19d2f1a59  firmware/motor_controller_fw-0.1.0.bin
+0644         9 9b8d77949b6e468746790cc1ada9432ca9984c51533a086544c8d0c01f18cc66  install/.colcon_install_layout
+0755    262144 53a3c22667c57b815c1aa910b6083f0d3ca04f4e2b1b617bd3e08a837fae6c05  install/kav_demo_base/lib/kav_demo_base/base_controller_node
+0755    131072 685d67eb55219adbc728ebb561ba4ec7e0fba4d3f5a7401daa3390e896fb7d93  install/kav_demo_base/lib/libkav_demo_base.so
+0644         0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  install/kav_demo_base/share/ament_index/resource_index/packages/kav_demo_base
+0644        20 cf950042b5ed4a6ad3c4cfab4a51d6b015c14907e37445d6bab9bb19a02c62fa  install/kav_demo_base/share/colcon-core/packages/kav_demo_base
+0644       270 b2c53b409c98d27bd3ea3e33889c893bcf892aaac485282ec0cb81cc45e4366e  install/kav_demo_base/share/kav_demo_base/config/base_params.yaml
+0644       515 d232255a0c5233e2b166a56b0d15e72f9e27698647104ede49a4e080062d396b  install/kav_demo_base/share/kav_demo_base/launch/base.launch.py
+0644       554 b8e8e8b81807099eac4fd0e59975112e21029302f00fd3fcc0bdc8a58c61e44f  install/kav_demo_base/share/kav_demo_base/package.xml
+0644         0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  install/kav_demo_bringup/share/ament_index/resource_index/packages/kav_demo_bringup
+0644        44 715dc0099fb078017ebbf8ee8c4981edcdec7bb2b7dc2657f7252d3731258a50  install/kav_demo_bringup/share/colcon-core/packages/kav_demo_bringup
+0644       174 feabf883487e871ef11bef97598c24eb10325a05f2cfb8559cd5543e3c7aaafb  install/kav_demo_bringup/share/kav_demo_bringup/config/robot_params.yaml
+0644       746 fd4708f3c58febdb044ca3bbfd62e2bf607cca53547266afc4624ca77ba55d64  install/kav_demo_bringup/share/kav_demo_bringup/launch/robot.launch.py
+0644       609 acbcd8864150e18f2356b64a67ea1079870c00a80a42d32a97ba58a50b2c93b6  install/kav_demo_bringup/share/kav_demo_bringup/package.xml
+0755       187 5d63bc65789a458d7ad500754a97d7b6427ac407ab1c0e7033271d856a8e015a  install/kav_demo_perception/lib/kav_demo_perception/detector_node
+0644         0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  install/kav_demo_perception/lib/python3.12/site-packages/kav_demo_perception/__init__.py
+0644       132 1603be53fd496803aee70d8ce142fe6b406125dfabba0a7012a7ecd8941b9a05  install/kav_demo_perception/lib/python3.12/site-packages/kav_demo_perception/detector.py
+0644         0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  install/kav_demo_perception/share/ament_index/resource_index/packages/kav_demo_perception
+0644        17 e8b1725fa6379613d9d14f46b79571bd53e2e50d066a3ed1bfcca5963d8a5659  install/kav_demo_perception/share/colcon-core/packages/kav_demo_perception
+0644       165 349cbec7e1768598f1afb7cc6625094ff4cd5adc349ed1da8ac62d557ae5f2cb  install/kav_demo_perception/share/kav_demo_perception/config/detector_params.yaml
+0644       524 75283c95d6d10d7924451e8d7eb8ac93ae26f9589440304d18773d481bec9a7d  install/kav_demo_perception/share/kav_demo_perception/launch/perception.launch.py
+0644   1048576 66719a625d9fd196159231a78db85444343f6fbe8e851003cb44d672adadf806  install/kav_demo_perception/share/kav_demo_perception/models/detector_weights.bin
+0644       560 a5d846bfc2beec09f1515162c12ddaa8a60d144c4aa2cf162485418db4bd4669  install/kav_demo_perception/share/kav_demo_perception/package.xml
+0644        64 923a835b8c9f2aa90308e56bdef0bc1e1740b5bece9b26b988f62bf61f4dab10  install/local_setup.bash
+0644       210 d5a3aaeac2c35f65668670140e2ed590e033cf2dfe4c11860e0b27a1ff4077f3  install/setup.bash
+# files: 25  total_bytes: 1643200
+# fixture_digest: c8a352518653152c8095aa730a574f901e131a04ed4c3f17117828c831d84c80
+## diff of run A vs run B listings (excluding target line): identical
+## sha256sum over files: identical (25 files)
+## tar --sort=name --owner=0 --group=0 --numeric-owner digests:
+5d52733e9dda545992ee7d61765ce59a347fb2f7c497c552146174af6a53642c  -
+5d52733e9dda545992ee7d61765ce59a347fb2f7c497c552146174af6a53642c  -
+## third run into default temp dir: # fixture_digest: c8a352518653152c8095aa730a574f901e131a04ed4c3f17117828c831d84c80
+## rerun into non-empty dir: refusing to write into non-empty directory: /tmp/fxA
+exit=1
