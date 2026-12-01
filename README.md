@@ -29,6 +29,7 @@ commercial/        prospects, offers, outreach drafts
 founder/           approval checkpoints, competency record
 runs/              execution logs (git-ignored except .gitkeep)
 tests/             test suite (run in CI)
+reports/           day reports
 ```
 
 ## Quick start
@@ -47,6 +48,10 @@ pytest
 ```
 
 Live model calls need `ANTHROPIC_API_KEY` in your environment **and** `--provider anthropic`. Every live run enforces the token budget in `config/models.yaml`. See [ADR-0003](knowledge/decisions/ADR-0003-model-routing-and-cost-controls.md).
+
+## Known limitations (v0.1)
+
+kavos agents make single text-only model calls: no web access, no file writes, no code execution. Tasks that need retrieval or running code produce plans and drafts, which a tool-using session (e.g. Claude Code) carries out and records. See `reports/day-001-hour-01.md`.
 
 ## Rules
 
