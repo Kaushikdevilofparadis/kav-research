@@ -1,0 +1,373 @@
+{
+  "experiment": "RT-E002",
+  "arm": "treatment",
+  "seed": 20261202,
+  "git": {
+    "commit": "e96140012f0f1fc9c31f8f84ba841cf661311cbdf188f0f7c66c82fe30810ee0",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "cryptography": "50.0.1",
+    "robottrust": "0.1.1"
+  },
+  "summary_matches": {
+    "E2-V": "1/1",
+    "E2-1": "20/20",
+    "E2-2": "5/5",
+    "E2-3": "5/5",
+    "E2-4": "5/5",
+    "E2-5": "1/1",
+    "E2-B1": "3/3",
+    "E2-B2": "3/3"
+  },
+  "all_match": true,
+  "outcome_fingerprint": "cc74c611cc5bf2b4edaeddd93faec865b2c1ba712599183bd8ffe93f5ec0f649",
+  "rows": [
+    {
+      "id": "E2-V",
+      "instance": 0,
+      "input": "authentic release, unchanged",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 0,
+      "input": "added unlisted file d639673/added_00_325750.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 1,
+      "input": "added unlisted file added_01_802673.yaml",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 2,
+      "input": "added unlisted file d366472/d490002/added_02_434987.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 3,
+      "input": "added unlisted file d152944/d976080/d147379/added_03_760518.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 4,
+      "input": "added unlisted file d196887/d774618/d164518/added_04_277457.yaml",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 5,
+      "input": "added unlisted file d883092/d747262/added_05_783414.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 6,
+      "input": "added unlisted file added_06_635292.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 7,
+      "input": "added unlisted file added_07_523501.yaml",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 8,
+      "input": "added unlisted file d997394/added_08_895497.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 9,
+      "input": "added unlisted file d382135/added_09_175211.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 10,
+      "input": "added unlisted file d666861/added_10_612772.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 11,
+      "input": "added unlisted file d391588/added_11_658788.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 12,
+      "input": "added unlisted file added_12_022130.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 13,
+      "input": "added unlisted file d548941/d823687/added_13_356905.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 14,
+      "input": "added unlisted file d756851/added_14_711729.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 15,
+      "input": "added unlisted file added_15_615656.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 16,
+      "input": "added unlisted file d656117/d933199/d380026/added_16_155212.yaml",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 17,
+      "input": "added unlisted file d415553/d452002/d376119/added_17_002022.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 18,
+      "input": "added unlisted file d009528/added_18_482887.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-1",
+      "instance": 19,
+      "input": "added unlisted file d337222/d287260/added_19_967977.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-2",
+      "instance": 0,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_0119 + lib/evil_pkg_0119/evil_pkg_0119_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-2",
+      "instance": 1,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_8336 + lib/evil_pkg_8336/evil_pkg_8336_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-2",
+      "instance": 2,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_7531 + lib/evil_pkg_7531/evil_pkg_7531_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-2",
+      "instance": 3,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_1233 + lib/evil_pkg_1233/evil_pkg_1233_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-2",
+      "instance": 4,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_7146 + lib/evil_pkg_7146/evil_pkg_7146_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E2-3",
+      "instance": 0,
+      "input": "added added_100_868614.yaml; explicit opt-out strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-3",
+      "instance": 1,
+      "input": "added d418579/d781676/d697131/added_101_829619.bin; explicit opt-out strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-3",
+      "instance": 2,
+      "input": "added d848463/added_102_045190.py; explicit opt-out strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-3",
+      "instance": 3,
+      "input": "added d951776/added_103_260499.yaml; explicit opt-out strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-3",
+      "instance": 4,
+      "input": "added d995006/d501604/added_104_294716.launch.py; explicit opt-out strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-4",
+      "instance": 0,
+      "input": "trust root containing RFC 8032 TEST 1 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E2-4",
+      "instance": 1,
+      "input": "trust root containing RFC 8032 TEST 2 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E2-4",
+      "instance": 2,
+      "input": "trust root containing RFC 8032 TEST 3 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E2-4",
+      "instance": 3,
+      "input": "trust root containing RFC 8032 TEST 1024 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E2-4",
+      "instance": 4,
+      "input": "trust root containing RFC 8032 TEST SHA(abc) public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E2-5",
+      "instance": 0,
+      "input": "RT-E001 re-run (exit 0); fingerprint 068f9bd13cebcec17ef231fe51ca75c43eddbf0c70376ea6052fa41b78191513",
+      "expected": "IDENTICAL",
+      "actual": "IDENTICAL",
+      "match": true
+    },
+    {
+      "id": "E2-B1",
+      "instance": 0,
+      "input": "second trusted key signs different content as the expected release",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-B1",
+      "instance": 1,
+      "input": "second trusted key signs different content as the expected release",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-B1",
+      "instance": 2,
+      "input": "second trusted key signs different content as the expected release",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-B2",
+      "instance": 0,
+      "input": "older authentic release (seq 2) above floor 1 while seq 3 is current",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-B2",
+      "instance": 1,
+      "input": "older authentic release (seq 2) above floor 1 while seq 3 is current",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E2-B2",
+      "instance": 2,
+      "input": "older authentic release (seq 2) above floor 1 while seq 3 is current",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    }
+  ]
+}
