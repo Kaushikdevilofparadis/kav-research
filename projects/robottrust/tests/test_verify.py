@@ -454,9 +454,10 @@ def test_unreadable_artifact_is_io_error(release):
 
 # ---------------------------------------------------------------- V18 strict mode
 
-def test_extra_file_accepted_without_strict(release):
+def test_extra_file_accepted_only_with_explicit_opt_out(release):
     (release.root / "config/evil.sh").write_bytes(b"#!/bin/sh\n")
-    expect(release.verify(), "OK")
+    expect(release.verify(), "UNLISTED_FILE", "config/evil.sh")   # default since v0.1.1
+    expect(release.verify(strict=False), "OK")
 
 
 def test_unlisted_file_strict(release):

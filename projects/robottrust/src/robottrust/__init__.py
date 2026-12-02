@@ -12,4 +12,4 @@ Module map (dependency rule, architecture.md section 1):
 verify.py never imports manifest.py, so the verifier carries no builder/signer.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

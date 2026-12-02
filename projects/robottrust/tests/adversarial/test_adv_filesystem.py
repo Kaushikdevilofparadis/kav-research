@@ -143,7 +143,8 @@ def test_ev1_07_hard_link_to_outside_file_changes_after_ok(release, outside):
     assert (release.root / PARAMS).read_bytes() == good
 
 
-@pytest.mark.xfail(strict=True, reason="EV1-07: directory swapped for a symlink DURING verification; OK is still returned")
+# EV1-07 (partial): since v0.1.1 the default strict walk runs after hashing and sees this
+# particular swap. Changes made AFTER verify() returns remain out of scope (RT-H001 v1.1).
 def test_ev1_07_directory_swap_during_verification(release, outside, monkeypatch):
     real_open, fired = os.open, []
 
@@ -162,7 +163,7 @@ def test_ev1_07_directory_swap_during_verification(release, outside, monkeypatch
 
 # ------------------------------------------------------------- EV1-04 non-strict default
 
-@pytest.mark.xfail(strict=True, reason="EV1-04: default (non-strict) verification ignores attacker-added files")
+# EV1-04 fixed in v0.1.1 (founder option A, 2026-12-02): strict is the default.
 def test_ev1_04_default_mode_rejects_added_ros2_package(release):
     marker = release.root / "share/ament_index/resource_index/packages/evil_pkg"
     marker.parent.mkdir(parents=True)

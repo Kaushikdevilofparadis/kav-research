@@ -61,7 +61,7 @@ key_id: d7d76a28c589b86cb3cdff64b1a0723201f09e6d84f3fb3210bd68cafad4857b
 
 ```
 $ robottrust verify release --manifest robottrust-manifest.json \
-      --signature robottrust-manifest.json.sig --trust-root trust-root.json --strict
+      --signature robottrust-manifest.json.sig --trust-root trust-root.json
 {"detail": "all checks passed", "key_id": "d7d76a28…857b", "key_label": "Example publisher",
  "manifest_sha256": "41a77fc7…98ef", "path": null, "reason": "OK",
  "release_id": "example-nav-stack", "release_seq": 3, "verdict": "ACCEPT"}
@@ -89,8 +89,14 @@ robottrust verify: usage error: min_release_seq requires expected_release_id
 | `trust-root` | `PUB... [--label L ...] [-o trust-root.json] [--force]` | 0 · 1 · 2 |
 | `manifest create` | `RELEASE_DIR --release-id ID --sequence N --version V --publisher-key PUB [--created T] [-o robottrust-manifest.json] [--force]` | 0 · 1 · 2 |
 | `manifest sign` | `MANIFEST --key PRIVATE [-o MANIFEST.sig] [--force]` | 0 · 1 · 2 |
-| `verify` | `RELEASE_DIR --manifest M --signature S --trust-root T [--release-id ID] [--min-sequence N] [--strict]` | 0 ACCEPT · 1 REJECT (any reason code, including `IO_ERROR`) · 2 usage/internal |
+| `verify` | `RELEASE_DIR --manifest M --signature S --trust-root T [--release-id ID] [--min-sequence N] [--allow-unlisted]` | 0 ACCEPT · 1 REJECT (any reason code, including `IO_ERROR`) · 2 usage/internal |
 
 How the flags map to the spec: `--sequence` → `release_seq`, `--version` → `release_version`, and `--created` → `created` (default: now, UTC). On `verify`, `--release-id` → `expected_release_id`, and `--min-sequence` → `min_release_seq`, which requires `--release-id` (§7). Output files are never overwritten without `--force`.
 
 **What ACCEPT means.** The listed files, as read during verification, match a manifest signed by a key in *this* trust root. That covers C2 and C3 only. It is not remote attestation, says nothing about what is running, does not prove freshness unless you pass `--min-sequence`, and does not mean the software is safe.
+
+## Changes in v0.1.1 (2026-12-02)
+
+- **Strict by default (EV-001 EV1-04).** `verify` now rejects any file in the release directory that the manifest does not list (`UNLISTED_FILE`). `--strict` is kept and is a no-op; `--allow-unlisted` (library: `strict=False`) is the explicit opt-out.
+- **Published test keys refused (EV1-08).** A trust root containing any RFC 8032 §7.1 test public key is `TRUST_ROOT_INVALID`, and `robottrust trust-root` refuses to write one.
+- Measured in pre-registered experiment RT-E002 (`experiments/RT-E002/`).

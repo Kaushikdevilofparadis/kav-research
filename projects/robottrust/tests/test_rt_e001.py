@@ -129,7 +129,9 @@ def test_10b_replay_rejected_with_rollback_floor(replay):
     assert replay.verify(expected_release_id=RID, min_release_seq=2).reason == "ROLLBACK_DETECTED"
 
 
-def test_extra_executable_detected_only_in_strict(rel):
+def test_extra_executable_rejected_by_default_v011(rel):
+    """v0.1.1 (EV1-04, founder option A): strict is the default; strict=False is the opt-out."""
     (rel.root / "install/kav_demo_base/lib/kav_demo_base/backdoor").write_bytes(b"#!/bin/sh\n")
-    assert rel.verify().ok
+    assert rel.verify().reason == "UNLISTED_FILE"
     assert rel.verify(strict=True).reason == "UNLISTED_FILE"
+    assert rel.verify(strict=False).ok                    # explicit opt-out only

@@ -156,9 +156,9 @@ The trust root is verifier-local configuration. It MUST be provisioned out-of-ba
   "schema": "kav.robottrust.trustroot/1",
   "keys": [
     {
-      "key_id": "21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
-      "label": "Example publisher (RFC 8032 test key 1 - NOT FOR USE)",
-      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      "key_id": "26d19108efc8a770edff206b23d598c191f2e545b0424a794d2cb5d6afc1b030",
+      "label": "Example publisher (private half discarded - illustration only)",
+      "public_key": "e5847bd487cfb23c102f46158c84b0773e7076a3838767071dedd65e57051f05"
     }
   ]
 }
@@ -166,14 +166,14 @@ The trust root is verifier-local configuration. It MUST be provisioned out-of-ba
 
 - The top level has exactly `schema` and `keys`. Each key entry has exactly `key_id`, `label` and `public_key`. No other members are allowed.
 - `keys` has 1–64 entries. `public_key` is `^[0-9a-f]{64}$` (raw 32 bytes). `label` is 1–128 characters in 0x20–0x7E, excluding `"` and `\`.
-- The verifier MUST recompute `key_id` from `public_key` and require equality. It MUST reject duplicate `key_id`s and any `public_key` that does not decode as an Ed25519 point.
+- The verifier MUST recompute `key_id` from `public_key` and require equality. It MUST reject duplicate `key_id`s and any `public_key` that does not decode as an Ed25519 point. Since v0.1.1 it MUST also reject the five published RFC 8032 §7.1 test public keys (TEST 1, 2, 3, 1024, SHA(abc)), whose private halves are printed in the RFC (EV-001 EV1-08). The example above uses a freshly generated key whose private half was discarded on 2026-12-02; it was previously the RFC 8032 TEST 1 key.
 - Any violation of these rules, an unknown schema or a file larger than 1 MiB gives `TRUST_ROOT_INVALID`. An empty or absent file gives `TRUST_ROOT_MISSING`. **The verifier never falls back to "no trust root = accept".**
 
 ---
 
 ## 7. Verification algorithm
 
-**Inputs:** `trust_root_path`, `manifest_path`, `signature_path`, `artifact_root`, and the options `strict` (bool, default false), `expected_release_id` (string or null) and `min_release_seq` (integer or null).
+**Inputs:** `trust_root_path`, `manifest_path`, `signature_path`, `artifact_root`, and the options `strict` (bool, **default true since v0.1.1**; `false` is an explicit opt-out, CLI `--allow-unlisted`), `expected_release_id` (string or null) and `min_release_seq` (integer or null).
 **Usage rule:** `min_release_seq` without `expected_release_id` is a **usage error** (exit 2, no verdict). A minimum sequence is meaningless if a different release line can be substituted.
 
 Steps run in this order. **The first failing step decides the verdict, and its reason code is reported.** There is no partial accept and no warning mode. Any unexpected exception or OS error not mapped below gives `IO_ERROR` (reject). Within the artifact list, entries are processed in manifest order, and within an entry, checks run in the order listed.
@@ -261,7 +261,7 @@ The verifier emits one JSON object (any key order) and an exit code: **0** for a
 
 ## 8. Worked example (values computed 2026-12-01)
 
-The key is RFC 8032 §7.1 TEST 1. Its public key is `d75a9801…f707511a`, a published test key whose private half is public, so it must **never** be trusted in practice. Its key_id is `21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9`.
+The key is RFC 8032 §7.1 TEST 1. Its public key is `d75a9801…f707511a`, a published test key whose private half is public, so it must **never** be trusted in practice; since v0.1.1 the verifier refuses it in a trust root (`TRUST_ROOT_INVALID`). It is used here only to make the manifest bytes reproducible from the RFC. Its key_id is `21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9`.
 Artifacts: `config/params.yaml` containing the 9 bytes `rate: 10\n`, and an empty `share/nav/.keep`.
 
 Canonical manifest bytes, 473 bytes, one line, no trailing newline:
@@ -282,7 +282,7 @@ An `OK` verdict means: *the bytes of every listed file under the artifact root, 
 
 | Category | v1 status |
 |---|---|
-| **C2** Artifact integrity | **Addressed** for the listed files at read time. Unlisted files are addressed only in strict mode. |
+| **C2** Artifact integrity | **Addressed** for the listed files at read time, and for unlisted files by default since v0.1.1 (strict walk). Not addressed if the caller opts out with `strict=false`. |
 | **C3** Release authenticity | **Addressed**, conditional on the trust root and key secrecy. |
 | C1 Machine identity | Not addressed. Nothing identifies the machine doing or receiving verification. |
 | C4 Hardware-rooted attestation | Not addressed. A software verifier's verdict is not a measurement by a root of trust. |

@@ -106,6 +106,19 @@ def public_key_problem(raw: bytes) -> str | None:
     return None
 
 
+# Published RFC 8032 section 7.1 test public keys. Their private halves are printed in
+# the RFC, so anyone can sign as them. They are fine for testing the signature
+# algorithm, and never acceptable as trust anchors (EV-001 EV1-08). TEST 1-3 were
+# cross-checked on 2026-12-02 by deriving them from the RFC's published secret keys.
+PUBLISHED_TEST_KEYS = frozenset({
+    "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",  # TEST 1
+    "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",  # TEST 2
+    "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",  # TEST 3
+    "278117fc144c72340f67d0f2316e8386ceffbf2b2428c9c51fef7c597f1d426e",  # TEST 1024
+    "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",  # TEST SHA(abc)
+})
+
+
 def public_key_from_hex(text: str) -> Ed25519PublicKey:
     """Parse the trust-root `public_key` field: 64 lowercase hex, a valid, non-low-order point.
 

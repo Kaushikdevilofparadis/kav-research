@@ -154,6 +154,8 @@ def cmd_trust_root(args) -> int:
         label = labels[i] if labels else Path(p).stem
         if not LABEL_RE.fullmatch(label):
             raise CliError(f"label {label!r}: 1-128 printable ASCII chars without '\"' or '\\'")
+        if crypto.public_key_raw(pub).hex() in crypto.PUBLISHED_TEST_KEYS:   # EV1-08
+            raise CliError(f"{p}: published RFC 8032 test key; its private half is public, never trust it")
         keys.append({"key_id": crypto.key_id(pub), "label": label,
                      "public_key": crypto.public_key_raw(pub).hex()})
     data = json.dumps({"schema": TRUST_ROOT_SCHEMA, "keys": keys}, indent=2) + "\n"
@@ -231,7 +233,7 @@ def cmd_manifest_sign(args) -> int:
 def cmd_verify(args) -> int:
     try:
         result = verify_release(args.trust_root, args.manifest, args.signature,
-                                args.release_dir, strict=args.strict,
+                                args.release_dir, strict=not args.allow_unlisted,
                                 expected_release_id=args.release_id,
                                 min_release_seq=args.min_sequence)
     except UsageError as e:
@@ -298,7 +300,10 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--release-id", help="expected release_id (spec expected_release_id)")
     v.add_argument("--min-sequence", type=_positive_int,
                    help="reject release_seq below N (spec min_release_seq); needs --release-id")
-    v.add_argument("--strict", action="store_true", help="reject files not listed in the manifest")
+    v.add_argument("--strict", action="store_true",
+                   help="(default since v0.1.1; kept for compatibility) reject files not listed in the manifest")
+    v.add_argument("--allow-unlisted", action="store_true",
+                   help="OPT-OUT: accept extra files that are not in the manifest (EV-001 EV1-04)")
     v.set_defaults(func=cmd_verify)
     return p
 

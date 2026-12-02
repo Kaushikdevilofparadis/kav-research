@@ -92,21 +92,33 @@ def _spec_example_trust_root() -> str:
     return re.search(r"```json\n(.*?)```", sec, re.S).group(1)
 
 
-@pytest.mark.xfail(strict=True, reason="EV1-08: the spec's example trust root (RFC 8032 TEST 1 key, private half published) loads")
-def test_ev1_08_spec_example_trust_root_with_published_test_key_is_refused(tmp_path):
+# EV1-08 fixed in v0.1.1: published RFC 8032 test keys are refused as trust anchors.
+def test_ev1_08_spec_example_trust_root_has_no_published_key_and_loads(tmp_path):
     tr = tmp_path / "trust-root.json"
     tr.write_text(_spec_example_trust_root())
-    assert "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a" in tr.read_text()
-    with pytest.raises(Reject):
+    from robottrust import crypto
+    assert not any(k in tr.read_text() for k in crypto.PUBLISHED_TEST_KEYS)
+    assert len(load_trust_root(tr)) == 1
+
+
+@pytest.mark.parametrize("pk", sorted(__import__("robottrust.crypto", fromlist=["x"]).PUBLISHED_TEST_KEYS))
+def test_ev1_08_trust_root_with_published_test_key_is_refused(tmp_path, pk):
+    import json
+    from robottrust import crypto
+    tr = tmp_path / "trust-root.json"
+    tr.write_text(json.dumps({"schema": "kav.robottrust.trustroot/1", "keys": [
+        {"key_id": crypto.key_id(bytes.fromhex(pk)), "label": "rfc8032", "public_key": pk}]}))
+    with pytest.raises(Reject) as e:
         load_trust_root(tr)
+    assert e.value.reason == "TRUST_ROOT_INVALID"
 
 
-@pytest.mark.xfail(strict=True, reason="EV1-08: `robottrust trust-root` accepts the published RFC 8032 TEST 1 key")
 def test_ev1_08_cli_refuses_to_build_trust_root_from_published_test_key(tmp_path):
     from robottrust.cli import main
     pub = tmp_path / "rfc8032-test1.pub"
     pub.write_text("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\n")
     assert main(["trust-root", str(pub), "-o", str(tmp_path / "tr.json")]) != 0
+    assert not (tmp_path / "tr.json").exists()        # nothing written
 
 
 # ------------------------------------------------------------- EV1-14 trust-root file hygiene

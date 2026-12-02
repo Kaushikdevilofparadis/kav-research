@@ -97,17 +97,19 @@ def test_ev1_12_signature_file_variants_rejected(release, mangle):
 
 # ----------------------------------------------------------- unicode / case on disk
 
-def test_ev1_12_unicode_lookalike_files_on_disk_are_only_caught_in_strict(release):
+def test_ev1_12_unicode_lookalike_files_on_disk_are_caught_by_default(release):
     for form in ("NFC", "NFD"):
         (release.root / "config" / unicodedata.normalize(form, "paráms.yaml")).write_bytes(b"evil")
-    assert release.verify().ok                                  # non-strict ignores them
+    assert release.verify().reason == "UNLISTED_FILE"           # strict default (v0.1.1)
+    assert release.verify(strict=False).ok                      # opt-out ignores them
     assert release.verify(strict=True).reason == "UNLISTED_FILE"
 
 
-def test_ev1_12_case_variant_directory_is_only_caught_in_strict(release):
+def test_ev1_12_case_variant_directory_is_caught_by_default(release):
     (release.root / "Config").mkdir()
     (release.root / "Config" / "params.yaml").write_bytes(b"rate: 9999\n")
-    assert release.verify().ok
+    assert release.verify().reason == "UNLISTED_FILE"           # strict default (v0.1.1)
+    assert release.verify(strict=False).ok
     assert release.verify(strict=True).reason == "UNLISTED_FILE"
 
 

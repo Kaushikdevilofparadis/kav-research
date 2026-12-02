@@ -1,3 +1,5 @@
+> **Out of date since v0.1.1 (2026-12-02):** strict is now the default, so step 10 rejects without `--strict`. Re-record before use.
+
 ---
 task: H4-social-drafts
 agent: "18"

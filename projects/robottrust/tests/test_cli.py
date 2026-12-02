@@ -333,9 +333,11 @@ def test_verify_untrusted_key(tmp_path, capsys, signed):
 
 def test_verify_strict_unlisted_file(capsys, signed):
     (signed["root"] / "extra.bin").write_bytes(b"x")
-    assert verify(capsys, signed)[0] == 0                 # non-strict ignores it
-    code, res, _ = verify(capsys, signed, "--strict")
+    code, res, _ = verify(capsys, signed)                 # strict by default (v0.1.1)
     assert (code, res["reason"], res["path"]) == (1, "UNLISTED_FILE", "extra.bin")
+    code, res, _ = verify(capsys, signed, "--strict")     # still accepted, now a no-op
+    assert (code, res["reason"]) == (1, "UNLISTED_FILE")
+    assert verify(capsys, signed, "--allow-unlisted")[0] == 0   # explicit opt-out
 
 
 def test_verify_release_id_and_rollback_floor(capsys, signed):
