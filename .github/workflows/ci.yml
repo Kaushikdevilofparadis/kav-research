@@ -38,8 +38,6 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
           git fetch --depth 1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
