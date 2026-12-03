@@ -11,7 +11,10 @@ decides which key speaks for which machine.
 
 Use a separate trust root for machine identities and for release publishers. The trust
 root has no key roles yet, so a key in a shared trust root could sign both kinds of
-object (EV5-02, open; v0.2 on TUF brings roles).
+object (EV5-02, open; v0.2 on TUF brings roles). A label shared by two keys is refused
+as ambiguous (EV5-12), but a publisher key whose label happens to be a machine name in a
+shared trust root still speaks for that machine: the label is only as good as whoever
+writes the trust root. A dedicated identity trust-root schema is the planned fix.
 
 What an OK does NOT prove (see docs/threat-model.md):
 - Freshness. There is no nonce or challenge yet, so an old statement can be replayed.
@@ -141,6 +144,9 @@ def verify_statement(trust_root_path, statement_path, signature_path, *,
         if key.label != obj["machine_id"]:                                   # I8: EV5-01
             raise Reject("MACHINE_MISMATCH",
                          "trust root does not bind this key to that machine_id (label must equal it)")
+        if sum(k.label == obj["machine_id"] for k in trusted.values()) != 1:  # EV5-12
+            raise Reject("MACHINE_MISMATCH",
+                         "more than one trusted key is labelled with this machine_id (ambiguous binding)")
         if expected_machine_id is not None and obj["machine_id"] != expected_machine_id:  # I9
             raise Reject("MACHINE_MISMATCH", "machine_id is not the expected one")
     except Reject as r:

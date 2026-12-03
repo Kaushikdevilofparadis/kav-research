@@ -158,7 +158,9 @@ def test_ev5_01_another_trusted_robot_cannot_claim_robot_001(tmp_path, two_robot
     assert not r.ok
 
 
-# EV5-02 (identity side) closed by the EV5-01 binding: a publisher key's label is not a machine_id.
+# EV5-02 (identity side): rejected here only because this publisher key's label is not a machine
+# name. In a shared trust root where a publisher key is labelled like a machine, it still passes
+# (EV-005 re-check, EV5-12). Separate trust roots are required.
 # Still open on the release side (next test): the trust root has no key roles.
 def test_ev5_02_release_publisher_key_cannot_make_identity_statement(release, tmp_path):
     st = identity.build_statement("robot-001", release.key, ISSUED)

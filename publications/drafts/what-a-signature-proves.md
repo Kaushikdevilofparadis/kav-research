@@ -20,6 +20,6 @@ When a robot company ships a software update, it can sign it. A signature is a s
 
 **It does not prove the software is safe.** A perfectly signed release can still have a bug.
 
-We now apply the same idea to a robot's identity: the robot signs "I am robot-001, and this is my key", and the verifier's trusted-key list says which key belongs to which robot. The same limits apply. It proves the statement came from the key listed for robot-001, and nothing about when. Our reviewer's first pass found that any trusted robot could claim another's name; that is fixed, and it is exactly why we have the work checked by someone who didn't write it.
+We now apply the same idea to a robot's identity: the robot signs "I am robot-001, and this is my key", and the verifier's trusted-key list says which key belongs to which robot. The same limits apply. It proves the statement came from the key listed for robot-001, and nothing about when. Our reviewer's first pass found that any trusted robot could claim another's name; that is fixed, provided the trusted-key list gives each robot's key its own name and is kept separate from the keys that sign software. That is exactly why we have the work checked by someone who didn't write it.
 
 None of this is new. Mature systems like TUF already handle much more, and we will build our next version on it. What we publish is a small, tested piece, with its limits written down next to it.

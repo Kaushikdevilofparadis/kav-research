@@ -190,3 +190,14 @@ Conditions:
 
 - **Memory:** nothing in memory was read or used for this review.
 - **Possibly worth recording:** RT-E003 is the first experiment whose ordering has no third-party anchor (EV5-04). Source: this review's `git status -sb` observation.
+
+---
+
+## Addendum: re-check of the EV5-01 fix (commit e163272), same reviewer, 2026-12-03
+
+- **EV5-01: closed** as worded. Another trusted robot's key claiming robot-001 now gets `MACHINE_MISMATCH`, with or without `expected_machine_id` (observed).
+- **EV5-12 (medium, new):** the label became a security binding without rules. (a) Two keys with the same label loaded; (b) the spec (§6.2) still called the label free text; (c) the CLI defaults a label to the `.pub` file stem, so `robottrust-signing` or `--name robot-001` can become an identity grant. Impact is limited by the attacker model (the attacker cannot edit the trust root), but labelling mistakes become identity grants. Required: a dedicated identity trust-root schema, or document the meaning and refuse duplicates.
+- **Over-claims in e163272:** "EV5-02 identity side closed" holds only while no publisher key carries a machine name as its label (observed counterexample in a shared trust root); the draft post's "that is fixed" needs the same condition; the README cited EV-005 for a commit EV-005 had not reviewed.
+
+**Coordinator response (next commit):** duplicate labels for one machine_id are refused by the identity verifier (`MACHINE_MISMATCH`, new test); the three wordings are corrected; EV5-12 stays **open** in the threat model §7 until a dedicated identity trust-root schema exists (planned with week 2 / v0.2).
+

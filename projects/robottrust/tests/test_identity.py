@@ -149,3 +149,10 @@ def test_another_trusted_robot_cannot_claim_this_name(robot):
     assert robot.verify(expected_machine_id="robot-001").reason == "MACHINE_MISMATCH"
     assert robot.verify().reason == "MACHINE_MISMATCH"      # also without an expectation
 
+
+def test_label_shared_by_two_keys_is_ambiguous(robot):
+    """EV5-12: two trusted keys both labelled robot-001 -> neither may speak for it."""
+    other = crypto.generate_private_key()
+    trust_root(robot.tr, ("robot-001", robot.key.public_key()), ("robot-001", other.public_key()))
+    assert robot.verify().reason == "MACHINE_MISMATCH"
+

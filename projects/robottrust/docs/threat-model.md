@@ -58,7 +58,7 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 | Degenerate (low-order) trust key | Public-key encoding check | `TRUST_ROOT_INVALID` | F1, EV-001 |
 | Copy-pasted documentation key | Denylist (hygiene) | `TRUST_ROOT_INVALID` | RT-E003 E3-1 to E3-3 |
 | Claim to be robot X with an untrusted key | Identity signature + trust root | `KEY_UNTRUSTED` | `tests/test_identity.py` |
-| Claim to be robot X with another *trusted* key (e.g. robot Y's) | Trust-root label must equal `machine_id` | `MACHINE_MISMATCH` | `tests/test_identity.py`; `test_adv_v012.py` (EV5-01) |
+| Claim to be robot X with another *trusted* key (e.g. robot Y's) | Trust-root label must equal `machine_id`, and exactly one key may carry that label. Holds only if labels are assigned correctly and publisher keys are kept in a separate trust root | `MACHINE_MISMATCH` | `tests/test_identity.py`; `test_adv_v012.py` (EV5-01) |
 | Alter an identity statement | Signature over exact statement bytes | `SIGNATURE_INVALID` | `tests/test_identity.py` |
 | Reuse a release signature as an identity statement | Different signing prefixes | `SIGNATURE_INVALID` | `tests/test_identity.py` |
 
@@ -75,6 +75,7 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 | Empty unlisted directories accepted | Scope boundary 7 of RT-H001 v1.2 | EV3-05 |
 | Opt-out (`strict=False`) leaves no trace in the output | Deferred | EV3-02 |
 | **No key roles.** In a shared trust root, a robot's identity key can sign a release that is accepted. Use separate trust roots for publishers and machines | Open; v0.2 on TUF brings roles | EV5-02 |
+| **Labels are the identity binding,** but the trust-root format treats them as free text; the CLI defaults a label to the key file's name, so a mislabelled key becomes an identity grant | Open; fix with a dedicated identity trust-root schema (unique `machine_id` field, refused by the release loader) | EV5-12 |
 | Torsion variants (A + T) of published keys, i.e. mixed-order keys, still load | Open (excluded by assumption 1, not by code) | EV1-03, EV5-03 |
 | Release and identity tie to the trust root only; nothing ties a machine's identity to the releases it runs | Not designed yet | Robot Passport, week 14 |
 | What the robot is *running*, or whether it is *safe* | Out of scope (needs attestation, C4/C5; safety, C8) | charter |

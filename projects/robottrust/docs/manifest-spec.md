@@ -284,7 +284,7 @@ An `OK` verdict means: *the bytes of every listed file under the artifact root, 
 |---|---|
 | **C2** Artifact integrity | **Addressed** for the listed files at read time, and for unlisted files by default since v0.1.1 (strict walk). Not addressed if the caller opts out with `strict=false`. |
 | **C3** Release authenticity | **Addressed**, conditional on the trust root and key secrecy. |
-| C1 Machine identity | Not addressed by manifests. A first, separate step exists since v0.1.2: signed machine identity statements (`identity.py`, `docs/threat-model.md`), with no freshness yet. |
+| C1 Machine identity | Not addressed by manifests. A first, separate step exists since v0.1.2: signed machine identity statements (`identity.py`, `docs/threat-model.md`), with no freshness yet. For identity statements the trust-root `label` is a binding, not free text (EV5-12); see the threat model. |
 | C4 Hardware-rooted attestation | Not addressed. A software verifier's verdict is not a measurement by a root of trust. |
 | C5 Runtime integrity | Not addressed. Says nothing about what is loaded or running, or about changes after verification (TOCTOU between verify and use). |
 | C6 Credential lifecycle | Not addressed. No expiry, revocation or rotation. A compromised key stays trusted until removed from the trust root by hand. |
