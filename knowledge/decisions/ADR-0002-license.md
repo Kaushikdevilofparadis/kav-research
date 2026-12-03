@@ -1,14 +1,14 @@
 ---
 adr: 0002
 title: Apache-2.0 for code and research tooling
-status: proposed               # needs founder approval (gate G5)
+status: accepted               # 2026-12-03, gate G5 (founder delegated the choice; see founder/approvals.md)
 date: 2026-12-01
 ---
 
 ## Context
 Provenance aims for vendor-neutral adoption by robot makers. Corporate legal teams screen open-source licences; patent terms matter for security infrastructure.
 
-## Decision (proposed)
+## Decision (accepted 2026-12-03)
 Apache-2.0 for all code. Research text (`research/`, `publications/`) under CC BY 4.0.
 
 ## Alternatives
@@ -19,4 +19,4 @@ Apache-2.0 for all code. Research text (`research/`, `publications/`) under CC B
 Anyone, including competitors, may use the code. Defensibility must come from research credibility, adoption, integration depth and the commercial layer — not the licence.
 
 ## Founder action
-Approve, or choose an alternative, before the first public release.
+Done 2026-12-03: the founder asked Claude to choose; the proposed option was kept. RobotTrust may now be described as open source under Apache-2.0.
