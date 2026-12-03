@@ -106,17 +106,36 @@ def public_key_problem(raw: bytes) -> str | None:
     return None
 
 
-# Published RFC 8032 section 7.1 test public keys. Their private halves are printed in
-# the RFC, so anyone can sign as them. They are fine for testing the signature
-# algorithm, and never acceptable as trust anchors (EV-001 EV1-08). TEST 1-3 were
-# cross-checked on 2026-12-02 by deriving them from the RFC's published secret keys.
-PUBLISHED_TEST_KEYS = frozenset({
-    "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",  # TEST 1
-    "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",  # TEST 2
-    "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",  # TEST 3
-    "278117fc144c72340f67d0f2316e8386ceffbf2b2428c9c51fef7c597f1d426e",  # TEST 1024
-    "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",  # TEST SHA(abc)
-})
+# Published-key denylist: HYGIENE, NOT A SECURITY CONTROL (RT-H001 v1.2, F-001).
+# These public keys have private halves printed in RFC 8032, so anyone can sign as
+# them. They are fine for testing the signature algorithm and never acceptable as
+# trust anchors (EV-001 EV1-08). The list can never be complete: any key whose secret
+# is published anywhere has the same problem. The real control is provisioning: only
+# keys made by `robottrust keygen`, with key_id confirmed out of band.
+_RFC8032_PUBLISHED = {
+    # section 7.1 (pure Ed25519). TEST 1-3 cross-checked 2026-12-02 against the RFC's secrets.
+    "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a": "RFC 8032 7.1 TEST 1",
+    "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c": "RFC 8032 7.1 TEST 2",
+    "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025": "RFC 8032 7.1 TEST 3",
+    "278117fc144c72340f67d0f2316e8386ceffbf2b2428c9c51fef7c597f1d426e": "RFC 8032 7.1 TEST 1024",
+    "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf": "RFC 8032 7.1 TEST SHA(abc)",
+    # section 7.2 (Ed25519ctx vectors; the keys are ordinary Ed25519 keys). Derived from the
+    # RFC's printed secrets with pyca/cryptography on 2026-12-02 (EV-004, F-001).
+    "dfc9425e4f968f7f0c29f0259cf5f9aed6851c2bb4ad8bfb860cfee0ab248292": "RFC 8032 7.2 ctx foo/bar/foo2",
+    "0f1d1274943b91415889152e893d80e93275a1fc0b65fd71b4b0dda10ad7d772": "RFC 8032 7.2 ctx foo3",
+}
+
+
+def _negated(pub_hex: str) -> str:
+    """Encoding of -A (toggle the x-sign bit). Whoever knows a can sign as -A with
+    scalar -a, so an exact-match denylist must hold both encodings (EV-003 EV3-06)."""
+    raw = bytearray(bytes.fromhex(pub_hex))
+    raw[31] ^= 0x80
+    return raw.hex()
+
+
+PUBLISHED_TEST_KEYS = frozenset(
+    set(_RFC8032_PUBLISHED) | {_negated(h) for h in _RFC8032_PUBLISHED})
 
 
 def public_key_from_hex(text: str) -> Ed25519PublicKey:

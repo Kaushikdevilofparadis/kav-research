@@ -155,7 +155,7 @@ def cmd_trust_root(args) -> int:
         if not LABEL_RE.fullmatch(label):
             raise CliError(f"label {label!r}: 1-128 printable ASCII chars without '\"' or '\\'")
         if crypto.public_key_raw(pub).hex() in crypto.PUBLISHED_TEST_KEYS:   # EV1-08
-            raise CliError(f"{p}: published RFC 8032 test key; its private half is public, never trust it")
+            raise CliError(f"{p}: published RFC 8032 test key (or its negation); its private half is public, never trust it")
         keys.append({"key_id": crypto.key_id(pub), "label": label,
                      "public_key": crypto.public_key_raw(pub).hex()})
     data = json.dumps({"schema": TRUST_ROOT_SCHEMA, "keys": keys}, indent=2) + "\n"

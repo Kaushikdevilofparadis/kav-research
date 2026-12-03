@@ -144,7 +144,7 @@ def load_trust_root(path) -> dict[str, TrustedKey]:
         if not (isinstance(k["label"], str) and LABEL_RE.fullmatch(k["label"])):
             raise bad("label must be 1-128 printable ASCII chars without '\"' or '\\'")
         if k["public_key"] in crypto.PUBLISHED_TEST_KEYS:          # EV1-08
-            raise bad("public_key is a published RFC 8032 test key (its private half is public)")
+            raise bad("public_key is a published RFC 8032 test key or its negation (private half is public)")
         try:
             pub = crypto.public_key_from_hex(k["public_key"])
         except ValueError as e:
@@ -238,6 +238,8 @@ def verify_release(trust_root_path, manifest_path, signature_path, artifact_root
                    strict: bool = True, expected_release_id: str | None = None,
                    min_release_seq: int | None = None) -> VerifyResult:
     """Run V1-V19. Returns a VerifyResult; raises only UsageError (no verdict)."""
+    if type(strict) is not bool:   # EV3-01: None/0/"" must not silently switch the walk off
+        raise UsageError("strict must be True or False")
     if min_release_seq is not None and expected_release_id is None:
         raise UsageError("min_release_seq requires expected_release_id")
     if min_release_seq is not None and (type(min_release_seq) is not int or min_release_seq < 1):

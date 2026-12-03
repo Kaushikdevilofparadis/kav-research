@@ -83,15 +83,21 @@ def test_ev3_q1_strict_is_keyword_only(release):
 
 
 @pytest.mark.parametrize("falsy", [None, 0, "", []], ids=["None", "0", "empty-str", "empty-list"])
-@pytest.mark.xfail(strict=True, reason="EV3-01: strict is tested for truthiness; any falsy "
-                   "non-bool (e.g. strict=cfg.get('strict') -> None) silently opts out")
+# EV3-01 fixed in v0.1.2: a non-bool strict is a UsageError.
 def test_ev3_01_non_bool_strict_does_not_silently_disable_the_walk(release, falsy):
     (release.root / "config/backdoor").write_bytes(b"#!/bin/sh\n")
     try:
         r = release.verify(strict=falsy)
     except verify_mod.UsageError:
-        return                                   # acceptable: refuse ambiguous input
+        return                                   # v0.1.2: refuse ambiguous input
     assert r.reason == "UNLISTED_FILE"
+
+
+@pytest.mark.parametrize("truthy", [1, "yes"], ids=["1", "yes"])
+def test_ev3_01_truthy_non_bool_strict_is_a_usage_error(release, truthy):
+    """v0.1.2: only real booleans are accepted, so a typo cannot change meaning silently."""
+    with pytest.raises(verify_mod.UsageError):
+        release.verify(strict=truthy)
 
 
 @pytest.mark.xfail(strict=True, reason="EV3-02: an ACCEPT under --allow-unlisted / strict=False "
@@ -269,15 +275,13 @@ def test_ev3_q3_uppercase_whitespace_and_escaped_forms_still_refused(tmp_path):
 
 
 @pytest.mark.parametrize("pk", RFC8032_S72_KEYS, ids=["s7.2-foo", "s7.2-foo3"])
-@pytest.mark.xfail(strict=True, reason="EV3-06: RFC 8032 section 7.2 (Ed25519ctx) test keys are "
-                   "published key pairs too, and are not on the denylist")
+# EV3-06 (a) fixed in v0.1.2: the section 7.2 keys are on the denylist.
 def test_ev3_06_rfc8032_section_7_2_keys_refused(tmp_path, pk):
     with pytest.raises(Reject):
         load_trust_root(_trust_root_with_hex(tmp_path / "tr.json", pk))
 
 
-@pytest.mark.xfail(strict=True, reason="EV3-06: the negation -A of a published key is not on "
-                   "the denylist; its private scalar is -a, derivable from the published seed")
+# EV3-06 (b) fixed in v0.1.2: sign-flipped encodings of listed keys are on the denylist.
 def test_ev3_06_negated_published_key_refused(tmp_path):
     with pytest.raises(Reject):
         load_trust_root(_trust_root_with_hex(tmp_path / "tr.json", _negate(RFC8032_TEST1)))

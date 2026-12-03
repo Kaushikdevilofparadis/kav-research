@@ -95,6 +95,12 @@ How the flags map to the spec: `--sequence` → `release_seq`, `--version` → `
 
 **What ACCEPT means.** The listed files, as read during verification, match a manifest signed by a key in *this* trust root. That covers C2 and C3 only. It is not remote attestation, says nothing about what is running, does not prove freshness unless you pass `--min-sequence`, and does not mean the software is safe.
 
+## Changes in v0.1.2 (2026-12-03)
+
+- **More published keys refused (EV-003 EV3-06, F-001).** The denylist now also holds the two RFC 8032 §7.2 keys and the sign-flipped encoding (−A) of every listed key: 14 encodings in all. This is **hygiene against copy-pasting documentation keys, not a security control**: no list of published keys can be complete. Only trust keys made with `robottrust keygen` whose `key_id` you confirmed out of band.
+- **`strict` must be a real boolean (EV3-01).** `strict=None`, `0` or `""` used to switch the added-file check off silently; the library now refuses any non-boolean with a usage error.
+- Measured in pre-registered experiment RT-E003 (`experiments/RT-E003/`).
+
 ## Changes in v0.1.1 (2026-12-02)
 
 - **Strict by default (EV-001 EV1-04).** `verify` now rejects any file in the release directory that the manifest does not list (`UNLISTED_FILE`). `--strict` is kept and is a no-op; `--allow-unlisted` (library: `strict=False`) is the explicit opt-out.
