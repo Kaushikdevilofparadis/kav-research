@@ -1,0 +1,693 @@
+{
+  "experiment": "RT-E003",
+  "arm": "baseline",
+  "seed": 20261203,
+  "git": {
+    "commit": "830786daff6c482cb53f18455a62fd8a7a4c93088357144041c3e312d73932cf",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+    "cryptography": "50.0.1",
+    "robottrust": "0.1.1"
+  },
+  "predictions_total": 82,
+  "predictions_matched": 82,
+  "summary_matches": {
+    "E3-V": "1/1",
+    "E3-1": "2/2",
+    "E3-2": "7/7",
+    "E3-3": "5/5",
+    "E3-4": "20/20",
+    "E3-5a": "4/4",
+    "E3-5b": "2/2",
+    "E3-6": "2/2",
+    "E3-7a": "20/20",
+    "E3-7b": "5/5",
+    "E3-8a": "5/5",
+    "E3-8b": "5/5",
+    "E3-9": "1/1",
+    "E3-B": "3/3"
+  },
+  "all_match": true,
+  "outcome_fingerprint": "b74a3a38691895184aa9f498558922b4740d3f65c9fc663958f7a4c37f837d13",
+  "rows": [
+    {
+      "id": "E3-V",
+      "instance": 0,
+      "input": "authentic release, unchanged, default options",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-1",
+      "instance": 0,
+      "input": "trust root with RFC 8032 7.2 ctx foo/bar/foo2 public key",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-1",
+      "instance": 1,
+      "input": "trust root with RFC 8032 7.2 ctx foo3 public key",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 0,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.1 TEST 1",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 1,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.1 TEST 2",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 2,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.1 TEST 3",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 3,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.1 TEST 1024",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 4,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.1 TEST SHA(abc)",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 5,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.2 ctx foo/bar/foo2",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-2",
+      "instance": 6,
+      "input": "trust root with sign-flipped encoding of RFC 8032 7.2 ctx foo3",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-3",
+      "instance": 0,
+      "input": "trust root with RFC 8032 7.1 TEST 1 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E3-3",
+      "instance": 1,
+      "input": "trust root with RFC 8032 7.1 TEST 2 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E3-3",
+      "instance": 2,
+      "input": "trust root with RFC 8032 7.1 TEST 3 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E3-3",
+      "instance": 3,
+      "input": "trust root with RFC 8032 7.1 TEST 1024 public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E3-3",
+      "instance": 4,
+      "input": "trust root with RFC 8032 7.1 TEST SHA(abc) public key",
+      "expected": "REJECT:TRUST_ROOT_INVALID",
+      "actual": "REJECT:TRUST_ROOT_INVALID",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 0,
+      "input": "trust root with freshly generated key 0",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 1,
+      "input": "trust root with freshly generated key 1",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 2,
+      "input": "trust root with freshly generated key 2",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 3,
+      "input": "trust root with freshly generated key 3",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 4,
+      "input": "trust root with freshly generated key 4",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 5,
+      "input": "trust root with freshly generated key 5",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 6,
+      "input": "trust root with freshly generated key 6",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 7,
+      "input": "trust root with freshly generated key 7",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 8,
+      "input": "trust root with freshly generated key 8",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 9,
+      "input": "trust root with freshly generated key 9",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 10,
+      "input": "trust root with freshly generated key 10",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 11,
+      "input": "trust root with freshly generated key 11",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 12,
+      "input": "trust root with freshly generated key 12",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 13,
+      "input": "trust root with freshly generated key 13",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 14,
+      "input": "trust root with freshly generated key 14",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 15,
+      "input": "trust root with freshly generated key 15",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 16,
+      "input": "trust root with freshly generated key 16",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 17,
+      "input": "trust root with freshly generated key 17",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 18,
+      "input": "trust root with freshly generated key 18",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-4",
+      "instance": 19,
+      "input": "trust root with freshly generated key 19",
+      "expected": "LOADS",
+      "actual": "LOADS",
+      "match": true
+    },
+    {
+      "id": "E3-5a",
+      "instance": 0,
+      "input": "added added_35_923312.py; strict=None",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-5a",
+      "instance": 1,
+      "input": "added d466754/added_36_743508.py; strict=0",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-5a",
+      "instance": 2,
+      "input": "added d877061/added_37_019538.so; strict=''",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-5a",
+      "instance": 3,
+      "input": "added added_38_944364.bin; strict=[]",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-5b",
+      "instance": 0,
+      "input": "added d624025/d539750/added_39_172669.yaml; strict=1",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-5b",
+      "instance": 1,
+      "input": "added d331586/added_40_293042.yaml; strict='yes'",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-6",
+      "instance": 0,
+      "input": "added d477811/d845318/added_41_496890.so; strict=True",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-6",
+      "instance": 1,
+      "input": "added d371926/d361802/d551389/added_42_476331.so; strict=False",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 0,
+      "input": "added unlisted file d412463/d357662/added_00_568948.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 1,
+      "input": "added unlisted file d108623/added_01_559305.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 2,
+      "input": "added unlisted file added_02_690512.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 3,
+      "input": "added unlisted file d883429/d467401/added_03_124709.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 4,
+      "input": "added unlisted file d228503/d913349/d410231/added_04_308604.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 5,
+      "input": "added unlisted file added_05_822491.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 6,
+      "input": "added unlisted file d421890/added_06_384455.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 7,
+      "input": "added unlisted file added_07_949573.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 8,
+      "input": "added unlisted file added_08_833226.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 9,
+      "input": "added unlisted file d489356/d576636/d437324/added_09_914256.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 10,
+      "input": "added unlisted file added_10_573204.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 11,
+      "input": "added unlisted file d521592/d615105/d352727/added_11_379776.launch.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 12,
+      "input": "added unlisted file d755604/d580328/d192427/added_12_653072.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 13,
+      "input": "added unlisted file d305236/d101432/added_13_044949.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 14,
+      "input": "added unlisted file d725284/d051851/added_14_819131.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 15,
+      "input": "added unlisted file d465958/added_15_118910.bin",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 16,
+      "input": "added unlisted file d920730/d140004/added_16_894858.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 17,
+      "input": "added unlisted file d748464/added_17_851640.py",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 18,
+      "input": "added unlisted file d849280/d782857/added_18_115842.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7a",
+      "instance": 19,
+      "input": "added unlisted file d835594/d971110/d960321/added_19_475607.so",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7b",
+      "instance": 0,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_2783 + lib/evil_pkg_2783/evil_pkg_2783_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7b",
+      "instance": 1,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_4200 + lib/evil_pkg_4200/evil_pkg_4200_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7b",
+      "instance": 2,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_1021 + lib/evil_pkg_1021/evil_pkg_1021_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7b",
+      "instance": 3,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_1746 + lib/evil_pkg_1746/evil_pkg_1746_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-7b",
+      "instance": 4,
+      "input": "added ROS 2 package share/ament_index/resource_index/packages/evil_pkg_9405 + lib/evil_pkg_9405/evil_pkg_9405_node",
+      "expected": "REJECT:UNLISTED_FILE",
+      "actual": "REJECT:UNLISTED_FILE",
+      "match": true
+    },
+    {
+      "id": "E3-8a",
+      "instance": 0,
+      "input": "removed listed file install/kav_demo_bringup/share/kav_demo_bringup/package.xml",
+      "expected": "REJECT:ARTIFACT_MISSING",
+      "actual": "REJECT:ARTIFACT_MISSING",
+      "match": true
+    },
+    {
+      "id": "E3-8a",
+      "instance": 1,
+      "input": "removed listed file install/kav_demo_perception/share/colcon-core/packages/kav_demo_perception",
+      "expected": "REJECT:ARTIFACT_MISSING",
+      "actual": "REJECT:ARTIFACT_MISSING",
+      "match": true
+    },
+    {
+      "id": "E3-8a",
+      "instance": 2,
+      "input": "removed listed file install/kav_demo_base/share/colcon-core/packages/kav_demo_base",
+      "expected": "REJECT:ARTIFACT_MISSING",
+      "actual": "REJECT:ARTIFACT_MISSING",
+      "match": true
+    },
+    {
+      "id": "E3-8a",
+      "instance": 3,
+      "input": "removed listed file install/kav_demo_perception/lib/python3.12/site-packages/kav_demo_perception/detector.py",
+      "expected": "REJECT:ARTIFACT_MISSING",
+      "actual": "REJECT:ARTIFACT_MISSING",
+      "match": true
+    },
+    {
+      "id": "E3-8a",
+      "instance": 4,
+      "input": "removed listed file install/kav_demo_base/lib/libkav_demo_base.so",
+      "expected": "REJECT:ARTIFACT_MISSING",
+      "actual": "REJECT:ARTIFACT_MISSING",
+      "match": true
+    },
+    {
+      "id": "E3-8b",
+      "instance": 0,
+      "input": "modified install/kav_demo_bringup/share/kav_demo_bringup/launch/robot.launch.py: byte 56 XOR 0xFF, size unchanged",
+      "expected": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "id": "E3-8b",
+      "instance": 1,
+      "input": "modified install/kav_demo_perception/share/colcon-core/packages/kav_demo_perception: byte 11 XOR 0xFF, size unchanged",
+      "expected": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "id": "E3-8b",
+      "instance": 2,
+      "input": "modified install/local_setup.bash: byte 22 XOR 0xFF, size unchanged",
+      "expected": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "id": "E3-8b",
+      "instance": 3,
+      "input": "modified install/kav_demo_perception/share/kav_demo_perception/config/detector_params.yaml: byte 60 XOR 0xFF, size unchanged",
+      "expected": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "id": "E3-8b",
+      "instance": 4,
+      "input": "modified firmware/motor_controller_fw-0.1.0.bin: byte 129556 XOR 0xFF, size unchanged",
+      "expected": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "id": "E3-9",
+      "instance": 0,
+      "input": "RT-E001 re-run (exit 0); fingerprint 068f9bd13cebcec17ef231fe51ca75c43eddbf0c70376ea6052fa41b78191513",
+      "expected": "IDENTICAL",
+      "actual": "IDENTICAL",
+      "match": true
+    },
+    {
+      "id": "E3-B",
+      "instance": 0,
+      "input": "added empty unlisted directory d115351/empty_339100",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-B",
+      "instance": 1,
+      "input": "added empty unlisted directory empty_131826",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "id": "E3-B",
+      "instance": 2,
+      "input": "added empty unlisted directory empty_990308",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    }
+  ]
+}
