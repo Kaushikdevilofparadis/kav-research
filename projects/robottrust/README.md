@@ -100,6 +100,8 @@ How the flags map to the spec: `--sequence` → `release_seq`, `--version` → `
 - **More published keys refused (EV-003 EV3-06, F-001).** The denylist now also holds the two RFC 8032 §7.2 keys and the sign-flipped encoding (−A) of every listed key: 14 encodings in all. This is **hygiene against copy-pasting documentation keys, not a security control**: no list of published keys can be complete. Only trust keys made with `robottrust keygen` whose `key_id` you confirmed out of band.
 - **`strict` must be a real boolean (EV3-01).** `strict=None`, `0` or `""` used to switch the added-file check off silently; the library now refuses any non-boolean with a usage error.
 - Measured in pre-registered experiment RT-E003 (`experiments/RT-E003/`).
+- **Machine identity statements (Mission 001).** `robottrust.identity` signs and verifies "I am machine X, and this is my key" with the same trust root and signature format. Library only for now. It does **not** prove freshness: an old statement verifies again (replay protection is week 2).
+- **One threat model:** `docs/threat-model.md`.
 
 ## Changes in v0.1.1 (2026-12-02)
 
