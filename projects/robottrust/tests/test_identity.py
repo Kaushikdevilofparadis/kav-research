@@ -12,10 +12,11 @@ from robottrust.manifest import signature_file_bytes
 ISSUED = "2026-12-03T00:00:00Z"
 
 
-def trust_root(path, *pubs):
+def trust_root(path, *entries):
+    """entries: (machine_id label, public key) pairs. The label is the binding (EV5-01)."""
     path.write_text(json.dumps({"schema": "kav.robottrust.trustroot/1", "keys": [
-        {"key_id": crypto.key_id(p), "label": f"robot key {i}",
-         "public_key": crypto.public_key_raw(p).hex()} for i, p in enumerate(pubs)]}))
+        {"key_id": crypto.key_id(p), "label": label,
+         "public_key": crypto.public_key_raw(p).hex()} for label, p in entries]}))
     return path
 
 
@@ -25,7 +26,7 @@ def robot(tmp_path):
     st = identity.build_statement("robot-001", key, ISSUED)
     (tmp_path / "id.json").write_bytes(st)
     (tmp_path / "id.sig").write_bytes(identity.sign_statement(st, key))
-    trust_root(tmp_path / "tr.json", key.public_key())
+    trust_root(tmp_path / "tr.json", ("robot-001", key.public_key()))
 
     class R:
         pass
@@ -85,7 +86,7 @@ def test_prefixes_are_distinct_and_neither_is_a_prefix_of_the_other():
 def test_statement_naming_another_key_rejected(robot, tmp_path):
     """Both keys trusted; key B signs a statement that names key A."""
     other = crypto.generate_private_key()
-    trust_root(robot.tr, robot.key.public_key(), other.public_key())
+    trust_root(robot.tr, ("robot-001", robot.key.public_key()), ("robot-002", other.public_key()))
     st = robot.st.read_bytes()                                   # names robot.key
     kid_b = crypto.key_id(other.public_key())
     robot.sig.write_bytes(signature_file_bytes(kid_b, crypto.sign(other, identity.IDENTITY_PREFIX + st)))
@@ -136,3 +137,15 @@ def test_replay_is_accepted_documented_limit(robot):
     """Not a feature: there is no freshness yet (week 2). The same old statement
     verifies again tomorrow. This test pins the limitation so a fix shows up."""
     assert robot.verify().ok and robot.verify().ok
+
+
+def test_another_trusted_robot_cannot_claim_this_name(robot):
+    """EV5-01: robot-002's key is trusted, but only for robot-002."""
+    other = crypto.generate_private_key()
+    trust_root(robot.tr, ("robot-001", robot.key.public_key()), ("robot-002", other.public_key()))
+    st = identity.build_statement("robot-001", other, ISSUED)
+    robot.st.write_bytes(st)
+    robot.sig.write_bytes(identity.sign_statement(st, other))
+    assert robot.verify(expected_machine_id="robot-001").reason == "MACHINE_MISMATCH"
+    assert robot.verify().reason == "MACHINE_MISMATCH"      # also without an expectation
+

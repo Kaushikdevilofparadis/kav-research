@@ -4,7 +4,14 @@ A robot holds its own Ed25519 key. It signs a short statement, "I am machine X a
 this is my key", and a verifier that already trusts the robot's public key checks it.
 
 What an OK proves: the statement bytes were signed by the holder of a private key whose
-public key is in the verifier's trust root, and the statement names that same key.
+public key is in the verifier's trust root, the statement names that same key, and the
+trust root binds that key to that machine: the key's `label` must equal `machine_id`
+(EV-005 EV5-01). The label is the out-of-band binding, so whoever writes the trust root
+decides which key speaks for which machine.
+
+Use a separate trust root for machine identities and for release publishers. The trust
+root has no key roles yet, so a key in a shared trust root could sign both kinds of
+object (EV5-02, open; v0.2 on TUF brings roles).
 
 What an OK does NOT prove (see docs/threat-model.md):
 - Freshness. There is no nonce or challenge yet, so an old statement can be replayed.
@@ -15,8 +22,8 @@ What an OK does NOT prove (see docs/threat-model.md):
 
 Built from the same parts as the release verifier: the same trust-root loader, the
 same detached-signature file format, the same strict canonical JSON. A different
-signing prefix keeps the two kinds of signature apart: a manifest signature can never
-verify as an identity statement, and the other way round.
+signing prefix keeps the two kinds of signature apart: assuming Ed25519 unforgeability,
+a manifest signature cannot verify as an identity statement, and the other way round.
 """
 
 from __future__ import annotations
@@ -131,7 +138,10 @@ def verify_statement(trust_root_path, statement_path, signature_path, *,
         details["machine_id"] = obj["machine_id"]
         if obj["key_id"] != key.key_id:                                     # I7
             raise Reject("KEY_ID_MISMATCH", "statement names a different key than the signer")
-        if expected_machine_id is not None and obj["machine_id"] != expected_machine_id:  # I8
+        if key.label != obj["machine_id"]:                                   # I8: EV5-01
+            raise Reject("MACHINE_MISMATCH",
+                         "trust root does not bind this key to that machine_id (label must equal it)")
+        if expected_machine_id is not None and obj["machine_id"] != expected_machine_id:  # I9
             raise Reject("MACHINE_MISMATCH", "machine_id is not the expected one")
     except Reject as r:
         return IdentityResult(False, r.reason, r.message, details)

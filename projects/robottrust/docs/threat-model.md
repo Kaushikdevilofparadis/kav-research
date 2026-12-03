@@ -15,7 +15,7 @@ Mission 001 acceptance asks for one document that names the attacker, the assets
 Two questions, each answered by a signature check:
 
 1. **Release integrity (C2, C3).** Are the files in this release directory exactly the files a trusted publisher listed and signed?
-2. **Machine identity (C1, first step).** Was this "I am machine X, and this is my key" statement signed by a key the verifier already trusts for that machine?
+2. **Machine identity (C1, first step).** Was this "I am machine X, and this is my key" statement signed by a key the verifier already trusts **for that machine**? The binding is the trust-root `label`, which must equal `machine_id` (since EV-005 EV5-01).
 
 Neither answers "is this robot safe?", "is it running this software right now?" or "is this the newest release?".
 
@@ -44,7 +44,7 @@ Neither answers "is this robot safe?", "is it running this software right now?" 
 
 ## 5. Trusted computing base
 
-The verifier process and its host OS; Python's hashlib; pyca/cryptography and the OpenSSL build under it; the trust root file and its storage; the ~1,300 lines of `robottrust` library code (`canonical`, `crypto`, `manifest`, `verify`, `identity`), including the 20-line public-key encoding check that is a reviewed exception to "no hand-rolled cryptography" (F1).
+The verifier process and its host OS; Python's hashlib; pyca/cryptography and the OpenSSL build under it; the trust root file and its storage; the `robottrust` code (`canonical`, `crypto`, `manifest`, `verify`, `identity`, and `cli` when it is the entry point; 1,396 lines on 2026-12-03), including the 20-line public-key encoding check that is a reviewed exception to "no hand-rolled cryptography" (F1).
 
 ## 6. What each check stops
 
@@ -57,7 +57,8 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 | Sign with your own key | Key must be in the trust root | `KEY_UNTRUSTED` | RT-E001 test 5 |
 | Degenerate (low-order) trust key | Public-key encoding check | `TRUST_ROOT_INVALID` | F1, EV-001 |
 | Copy-pasted documentation key | Denylist (hygiene) | `TRUST_ROOT_INVALID` | RT-E003 E3-1 to E3-3 |
-| Claim to be robot X with another key | Identity signature + trust root | `KEY_UNTRUSTED` | `tests/test_identity.py` |
+| Claim to be robot X with an untrusted key | Identity signature + trust root | `KEY_UNTRUSTED` | `tests/test_identity.py` |
+| Claim to be robot X with another *trusted* key (e.g. robot Y's) | Trust-root label must equal `machine_id` | `MACHINE_MISMATCH` | `tests/test_identity.py`; `test_adv_v012.py` (EV5-01) |
 | Alter an identity statement | Signature over exact statement bytes | `SIGNATURE_INVALID` | `tests/test_identity.py` |
 | Reuse a release signature as an identity statement | Different signing prefixes | `SIGNATURE_INVALID` | `tests/test_identity.py` |
 
@@ -73,11 +74,14 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 | Hard-link exemption for the manifest's own inode | Open | EV1-11 |
 | Empty unlisted directories accepted | Scope boundary 7 of RT-H001 v1.2 | EV3-05 |
 | Opt-out (`strict=False`) leaves no trace in the output | Deferred | EV3-02 |
+| **No key roles.** In a shared trust root, a robot's identity key can sign a release that is accepted. Use separate trust roots for publishers and machines | Open; v0.2 on TUF brings roles | EV5-02 |
+| Torsion variants (A + T) of published keys, i.e. mixed-order keys, still load | Open (excluded by assumption 1, not by code) | EV1-03, EV5-03 |
+| Release and identity tie to the trust root only; nothing ties a machine's identity to the releases it runs | Not designed yet | Robot Passport, week 14 |
 | What the robot is *running*, or whether it is *safe* | Out of scope (needs attestation, C4/C5; safety, C8) | charter |
 
 ## 8. Why replay protection is still missing
 
-A signature answers "who wrote this?", never "when?" or "is this still the latest?". An old release or statement was genuinely signed, so it stays genuinely signed forever. Stopping replay needs one of: the verifier remembering what it has seen (a stored floor), the publisher signing short-lived freshness information (as TUF's timestamp role does), or a challenge the verifier invents and the robot must sign now (a nonce). RobotTrust v0.1.2 has only the first, optional, for releases. That is the plan's week-2 work, and the founder decided on 2026-12-03 to build it on python-tuf rather than invent a new format.
+A signature answers "who wrote this?", never "when?" or "is this still the latest?". An old release or statement was genuinely signed, so it stays genuinely signed forever. Stopping replay needs one of: a floor the verifier keeps (the newest sequence number it has seen), the publisher signing short-lived freshness information (as TUF's timestamp role does), or a challenge the verifier invents and the robot must sign now (a nonce). RobotTrust v0.1.2 has only a floor that the **caller** must pass in each time (`min_release_seq`), for releases; the verifier itself stores nothing. Identity statements have none of these. That is the plan's week-2 work, and the founder decided on 2026-12-03 to build it on python-tuf rather than invent a new format.
 
 ## 9. How this document stays honest
 

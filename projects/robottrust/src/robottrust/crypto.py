@@ -128,7 +128,9 @@ _RFC8032_PUBLISHED = {
 
 def _negated(pub_hex: str) -> str:
     """Encoding of -A (toggle the x-sign bit). Whoever knows a can sign as -A with
-    scalar -a, so an exact-match denylist must hold both encodings (EV-003 EV3-06)."""
+    scalar -a, so the denylist holds both encodings (EV-003 EV3-06). Not enough on its
+    own: +-A plus any of the 8 small torsion points also signs under the same secret
+    (mixed-order keys, EV1-03 / EV-005 EV5-03), and those are not detected yet."""
     raw = bytearray(bytes.fromhex(pub_hex))
     raw[31] ^= 0x80
     return raw.hex()
