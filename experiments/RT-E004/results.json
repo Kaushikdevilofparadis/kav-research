@@ -1,0 +1,526 @@
+{
+  "experiment": "RT-E004",
+  "seed": 20261204,
+  "git": {
+    "commit": "7d3e7dcdae298e4e49eb74bc60db27e072f2ea4efe6cf6b865674d419c472387",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "tuf": "7.0.1",
+    "securesystemslib": "1.6.0",
+    "robottrust": "0.1.2"
+  },
+  "summary_matches": {
+    "treatment/E4-V": "1/1",
+    "treatment/E4-1": "5/5",
+    "treatment/E4-2": "5/5",
+    "treatment/E4-3": "5/5",
+    "treatment/E4-4": "5/5",
+    "treatment/E4-5": "5/5",
+    "baseline/E4-V": "1/1",
+    "baseline/E4-1": "5/5",
+    "baseline/E4-2": "5/5",
+    "baseline/E4-3": "5/5",
+    "baseline/E4-4": "5/5",
+    "baseline/E4-5": "5/5"
+  },
+  "all_match": true,
+  "outcome_fingerprint": "56c8e32803b5bbe1e0b95894d86f9ca09f344715ba59613b471e459ffba64d71",
+  "rows": [
+    {
+      "arm": "treatment",
+      "id": "E4-V",
+      "instance": 0,
+      "input": "current authentic r3, fresh client",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-1",
+      "instance": 0,
+      "input": "client saw r3; attacker serves authentic r2",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-1",
+      "instance": 1,
+      "input": "client saw r3; attacker serves authentic r1",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-1",
+      "instance": 2,
+      "input": "client saw r3; attacker serves authentic r2",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-1",
+      "instance": 3,
+      "input": "client saw r3; attacker serves authentic r1",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-1",
+      "instance": 4,
+      "input": "client saw r3; attacker serves authentic r1",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-2",
+      "instance": 0,
+      "input": "authentic r3 timestamp expired 180763s ago",
+      "expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-2",
+      "instance": 1,
+      "input": "authentic r3 timestamp expired 104967s ago",
+      "expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-2",
+      "instance": 2,
+      "input": "authentic r3 timestamp expired 553601s ago",
+      "expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-2",
+      "instance": 3,
+      "input": "authentic r3 timestamp expired 587477s ago",
+      "expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-2",
+      "instance": 4,
+      "input": "authentic r3 timestamp expired 213603s ago",
+      "expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-3",
+      "instance": 0,
+      "input": "r3 timestamp+snapshot with r2 targets metadata",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-3",
+      "instance": 1,
+      "input": "r3 timestamp+snapshot with r1 targets metadata",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-3",
+      "instance": 2,
+      "input": "r3 timestamp+snapshot with r2 targets metadata",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-3",
+      "instance": 3,
+      "input": "r3 timestamp+snapshot with r1 targets metadata",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-3",
+      "instance": 4,
+      "input": "r3 timestamp+snapshot with r2 targets metadata",
+      "expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-4",
+      "instance": 0,
+      "input": "one byte flipped in install/kav_demo_perception/share/kav_demo_perception/launch/perception.launch.py",
+      "expected": "REJECT",
+      "actual": "REJECT:LengthOrHashMismatchError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-4",
+      "instance": 1,
+      "input": "one byte flipped in install/kav_demo_perception/share/colcon-core/packages/kav_demo_perception",
+      "expected": "REJECT",
+      "actual": "REJECT:LengthOrHashMismatchError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-4",
+      "instance": 2,
+      "input": "one byte flipped in install/kav_demo_base/share/colcon-core/packages/kav_demo_base",
+      "expected": "REJECT",
+      "actual": "REJECT:LengthOrHashMismatchError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-4",
+      "instance": 3,
+      "input": "one byte flipped in install/kav_demo_perception/share/colcon-core/packages/kav_demo_perception",
+      "expected": "REJECT",
+      "actual": "REJECT:LengthOrHashMismatchError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-4",
+      "instance": 4,
+      "input": "one byte flipped in install/kav_demo_perception/lib/kav_demo_perception/detector_node",
+      "expected": "REJECT",
+      "actual": "REJECT:LengthOrHashMismatchError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-5",
+      "instance": 0,
+      "input": "timestamp metadata re-signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-5",
+      "instance": 1,
+      "input": "snapshot metadata re-signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-5",
+      "instance": 2,
+      "input": "targets metadata re-signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-5",
+      "instance": 3,
+      "input": "timestamp metadata re-signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "treatment",
+      "id": "E4-5",
+      "instance": 4,
+      "input": "snapshot metadata re-signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "match": true,
+      "raised_by_tuf": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-V",
+      "instance": 0,
+      "input": "current authentic r3",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-1",
+      "instance": 0,
+      "input": "verifier saw r3; attacker serves authentic r1 (no floor)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-1",
+      "instance": 1,
+      "input": "verifier saw r3; attacker serves authentic r2 (no floor)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-1",
+      "instance": 2,
+      "input": "verifier saw r3; attacker serves authentic r1 (no floor)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-1",
+      "instance": 3,
+      "input": "verifier saw r3; attacker serves authentic r1 (no floor)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-1",
+      "instance": 4,
+      "input": "verifier saw r3; attacker serves authentic r2 (no floor)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-2",
+      "instance": 0,
+      "input": "authentic r3 presented again later (no expiry concept)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-2",
+      "instance": 1,
+      "input": "authentic r3 presented again later (no expiry concept)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-2",
+      "instance": 2,
+      "input": "authentic r3 presented again later (no expiry concept)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-2",
+      "instance": 3,
+      "input": "authentic r3 presented again later (no expiry concept)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-2",
+      "instance": 4,
+      "input": "authentic r3 presented again later (no expiry concept)",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-3",
+      "instance": 0,
+      "input": "mix-and-match: single manifest, no separate roles",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-3",
+      "instance": 1,
+      "input": "mix-and-match: single manifest, no separate roles",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-3",
+      "instance": 2,
+      "input": "mix-and-match: single manifest, no separate roles",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-3",
+      "instance": 3,
+      "input": "mix-and-match: single manifest, no separate roles",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-3",
+      "instance": 4,
+      "input": "mix-and-match: single manifest, no separate roles",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-4",
+      "instance": 0,
+      "input": "one byte flipped in install/kav_demo_perception/lib/kav_demo_perception/detector_node",
+      "expected": "REJECT",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-4",
+      "instance": 1,
+      "input": "one byte flipped in install/kav_demo_base/share/colcon-core/packages/kav_demo_base",
+      "expected": "REJECT",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-4",
+      "instance": 2,
+      "input": "one byte flipped in install/kav_demo_perception/lib/python3.12/site-packages/kav_demo_perception/detector.py",
+      "expected": "REJECT",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-4",
+      "instance": 3,
+      "input": "one byte flipped in install/kav_demo_perception/share/kav_demo_perception/launch/perception.launch.py",
+      "expected": "REJECT",
+      "actual": "REJECT:ARTIFACT_DIGEST_MISMATCH",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-4",
+      "instance": 4,
+      "input": "one byte flipped in install/kav_demo_base/share/ament_index/resource_index/packages/kav_demo_base",
+      "expected": "REJECT",
+      "actual": "REJECT:ARTIFACT_SIZE_MISMATCH",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-5",
+      "instance": 0,
+      "input": "manifest signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:KEY_UNTRUSTED",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-5",
+      "instance": 1,
+      "input": "manifest signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:KEY_UNTRUSTED",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-5",
+      "instance": 2,
+      "input": "manifest signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:KEY_UNTRUSTED",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-5",
+      "instance": 3,
+      "input": "manifest signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:KEY_UNTRUSTED",
+      "match": true
+    },
+    {
+      "arm": "baseline",
+      "id": "E4-5",
+      "instance": 4,
+      "input": "manifest signed by an untrusted key",
+      "expected": "REJECT",
+      "actual": "REJECT:KEY_UNTRUSTED",
+      "match": true
+    }
+  ]
+}
