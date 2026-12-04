@@ -1,0 +1,71 @@
+{
+  "probe_set": "EV-006 RT-E004 review probes",
+  "status": "exploratory, not pre-registered",
+  "tuf": "7.0.1",
+  "results": [
+    {
+      "probe": "P1",
+      "input": "initial refresh with honest short-lived timestamp",
+      "reviewer_expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "as_expected": true
+    },
+    {
+      "probe": "P1a",
+      "input": "same timestamp bytes replayed, still inside expiry window",
+      "reviewer_expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "as_expected": true
+    },
+    {
+      "probe": "P1b",
+      "input": "same (previously valid) timestamp replayed after expiry; client holds it",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "as_expected": true
+    },
+    {
+      "probe": "P1c",
+      "input": "same expired timestamp to a fresh client (= harness E4-2 situation)",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:ExpiredMetadataError",
+      "as_expected": true
+    },
+    {
+      "probe": "P2a",
+      "input": "client saw r3; fresh ts v4 + snapshot v4 pinning authentic targets v2",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "as_expected": true
+    },
+    {
+      "probe": "P2b",
+      "input": "same rolled-back state to a fresh client (no prior state)",
+      "reviewer_expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "as_expected": true
+    },
+    {
+      "probe": "P3a",
+      "input": "client saw r2; r3 ts+snapshot with r2 targets",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:BadVersionNumberError",
+      "as_expected": true
+    },
+    {
+      "probe": "P3b",
+      "input": "client saw r2; r3 snapshot re-signed by untrusted key",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:UnsignedMetadataError",
+      "as_expected": true
+    },
+    {
+      "probe": "P4",
+      "input": "harness fetcher returns 404 for targets.json (not an attack)",
+      "reviewer_expected": "REJECT",
+      "actual": "REJECT:DownloadHTTPError",
+      "as_expected": true,
+      "harness_guard_would_count_as_tuf_rejection": true
+    }
+  ]
+}
