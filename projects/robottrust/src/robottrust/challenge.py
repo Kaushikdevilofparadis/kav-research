@@ -17,12 +17,14 @@ verifier nonces as one way to get freshness). Not covered: an attacker who relay
 LIVE challenge to the real robot and its answer back (distance bounding), key theft,
 an attacker controlling the verifier's clock, or the verifier losing its nonce memory
 (it is in memory only; a restart forgets which nonces were used, though they also
-expire after `ttl` seconds).
+expire after `ttl` seconds). Since v0.1.4 expired challenges are forgotten, and the
+single-use check is atomic under a lock (EV-007 EV7-01, EV7-02).
 """
 
 from __future__ import annotations
 
 import secrets
+import threading
 import time
 from dataclasses import dataclass, field
 
@@ -91,7 +93,8 @@ class Verifier:
     trust_root_path: object
     ttl: int = 60                                  # seconds a challenge stays answerable
     clock: object = time.time                      # injectable so tests never sleep
-    _issued: dict = field(default_factory=dict)    # nonce -> {"challenge": bytes, "used": bool}
+    _issued: dict = field(default_factory=dict)    # nonce -> {"challenge", "expires", "used"}
+    _lock: object = field(default_factory=threading.Lock, repr=False)
 
     def __post_init__(self):
         if not _check_name(self.verifier_id):
@@ -108,8 +111,17 @@ class Verifier:
         ch = canonical_bytes({"schema": CHALLENGE_SCHEMA, "verifier_id": self.verifier_id,
                               "machine_id": machine_id, "nonce": nonce,
                               "issued": now, "expires": now + self.ttl})
-        self._issued[nonce] = {"challenge": ch, "used": False}
+        with self._lock:
+            self._prune(now)
+            self._issued[nonce] = {"challenge": ch, "expires": now + self.ttl, "used": False}
         return ch
+
+    def _prune(self, now: int) -> None:
+        """Forget challenges that have expired (EV-007 EV7-01). Call with the lock held.
+        Safe because an expired challenge is rejected by its own `expires` before the
+        store is consulted, so forgetting it can never turn a reject into an accept."""
+        for n in [n for n, e in self._issued.items() if e["expires"] < now]:
+            del self._issued[n]
 
     def verify(self, challenge: bytes, response: bytes, signature: bytes) -> IdentityResult:
         """Fail-closed check of `response` against the challenge this verifier issued for
@@ -153,16 +165,21 @@ class Verifier:
                 raise Reject("CHALLENGE_UNKNOWN", f"session challenge unreadable: {e}")
             if resp["nonce"] != ch["nonce"]:                                    # C10: an old answer to a new question
                 raise Reject("NONCE_MISMATCH", "response answers a different challenge")
-            entry = self._issued.get(ch["nonce"])                               # C11: did WE issue it, unchanged?
-            if entry is None or entry["challenge"] != bytes(challenge):
-                raise Reject("CHALLENGE_UNKNOWN", "this verifier did not issue that challenge")
-            if resp["machine_id"] != ch["machine_id"]:                          # C12
-                raise Reject("MACHINE_MISMATCH", "challenge was for a different machine")
-            if entry["used"]:                                                   # C13: single use
-                raise Reject("CHALLENGE_REUSED", "this challenge was already answered")
-            if int(self.clock()) > ch["expires"]:                               # C14
+            now = int(self.clock())
+            if now > ch["expires"]:                                             # C11: too late
                 raise Reject("CHALLENGE_EXPIRED", "challenge expired before the response arrived")
-            entry["used"] = True                                                # consume only on success
+            # C12-C14 read and change shared state: one thread at a time (EV-007 EV7-02),
+            # so two concurrent checks of one response cannot both pass.
+            with self._lock:
+                self._prune(now)
+                entry = self._issued.get(ch["nonce"])                           # C12: did WE issue it, unchanged?
+                if entry is None or entry["challenge"] != bytes(challenge):
+                    raise Reject("CHALLENGE_UNKNOWN", "this verifier did not issue that challenge")
+                if resp["machine_id"] != ch["machine_id"]:                      # C13
+                    raise Reject("MACHINE_MISMATCH", "challenge was for a different machine")
+                if entry["used"]:                                               # C14: single use
+                    raise Reject("CHALLENGE_REUSED", "this challenge was already answered")
+                entry["used"] = True                                            # consume only on success
         except Reject as r:
             return IdentityResult(False, r.reason, r.message, details)
         except Exception as e:  # fail closed

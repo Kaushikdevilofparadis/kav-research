@@ -66,7 +66,7 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 
 | Risk | Status | Where tracked |
 |---|---|---|
-| **Replay and freeze.** An old authentic release or identity statement verifies again. A rollback floor (`min_release_seq`) is optional for releases; identity statements have no freshness at all. | **Releases: open in v0.1.x** — python-tuf rejected every pre-registered rollback/freeze case in RT-E004; v0.2 adopts it. **Identity: addressed in v0.1.3 for live proofs** by verifier-issued, single-use, expiring nonces (`challenge.py`, RT-E005, pending review); static statements still replay; real-time relay not addressed. | EV1-06; RT-E001 test 10; RT-E004; RT-E005; `tests/test_challenge.py` |
+| **Replay and freeze.** An old authentic release or identity statement verifies again. A rollback floor (`min_release_seq`) is optional for releases; identity statements have no freshness at all. | **Releases: open in v0.1.x** — python-tuf rejected every pre-registered rollback/freeze case in RT-E004; v0.2 adopts it. **Identity: addressed in v0.1.3 for live proofs** by verifier-issued, single-use, expiring nonces (`challenge.py`, RT-E005; reviewed in EV-007; v0.1.4 bounds the nonce store and makes the single-use check atomic); static statements still replay; real-time relay not addressed. | EV1-06; RT-E001 test 10; RT-E004; RT-E005; `tests/test_challenge.py` |
 | Files changed after verification (verify-then-use gap) | Open | EV1-07, EV3-07 |
 | Any trusted key may sign any release line | Open (opt-in `expected_release_id` only partly helps) | EV1-05 |
 | Key compromise, revocation, expiry | Not implemented | EV1-09 |

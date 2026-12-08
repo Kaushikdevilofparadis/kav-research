@@ -109,8 +109,7 @@ def test_key_membership_oracle_before_signature_documented_limit(lab):
     assert v.verify(ch, r, fake_sig_untrusted).reason == "KEY_UNTRUSTED"
 
 
-@pytest.mark.xfail(strict=True, reason="EV7-01: issue() keeps every nonce forever; expired and used "
-                                       "entries are never evicted, so memory grows without bound")
+# Fixed in v0.1.4 (2026-12-08): EV7-01 expired challenges are pruned.
 def test_ev7_01_issued_store_is_bounded(lab):
     _, _, clock, v = lab
     for _ in range(5000):
@@ -260,8 +259,7 @@ class _RendezvousClock:
         return T0
 
 
-@pytest.mark.xfail(strict=True, reason="EV7-02: check-then-set on `used` is not atomic; two "
-                                       "concurrent verify() calls on one response can both return OK")
+# Fixed in v0.1.4 (2026-12-08): EV7-02 single-use check runs under a lock.
 def test_ev7_02_concurrent_verify_accepts_at_most_once(lab):
     keys, tr, _, _ = lab
     clock = _RendezvousClock()
