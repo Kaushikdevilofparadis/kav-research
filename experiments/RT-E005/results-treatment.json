@@ -1,0 +1,607 @@
+{
+  "experiment": "RT-E005",
+  "arm": "treatment",
+  "seed": 20261208,
+  "git": {
+    "commit": "25f1569c92c5ec447570774afc7b703bfafd05fe1d605d50e23af8527269a523",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "robottrust": "0.1.3"
+  },
+  "summary_matches": {
+    "E5-V": "1/1",
+    "E5-1": "10/10",
+    "E5-2": "10/10",
+    "E5-3": "10/10",
+    "E5-4": "10/10",
+    "E5-5": "10/10",
+    "E5-6": "10/10"
+  },
+  "attack_rows_rejected": 60,
+  "all_match": true,
+  "outcome_fingerprint": "db8e5b9841890df4fe72c2d3a542b849b2a6a76571e3a50b9ffcc4016f07374a",
+  "rows": [
+    {
+      "id": "E5-V",
+      "instance": 0,
+      "input": "robot-001 answers verifier-a's live challenge",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 0,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 1,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 2,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 3,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 4,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 5,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 6,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 7,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 8,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-1",
+      "instance": 9,
+      "input": "accepted response presented a second time",
+      "expected": "REJECT:CHALLENGE_REUSED",
+      "actual": "REJECT:CHALLENGE_REUSED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 0,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 1,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 2,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 3,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 4,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 5,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 6,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 7,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 8,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-2",
+      "instance": 9,
+      "input": "response recorded for an earlier challenge, presented on a new one",
+      "expected": "REJECT:NONCE_MISMATCH",
+      "actual": "REJECT:NONCE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 0,
+      "input": "correct response presented 81285s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 1,
+      "input": "correct response presented 34717s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 2,
+      "input": "correct response presented 74859s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 3,
+      "input": "correct response presented 57416s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 4,
+      "input": "correct response presented 77866s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 5,
+      "input": "correct response presented 82893s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 6,
+      "input": "correct response presented 51464s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 7,
+      "input": "correct response presented 48532s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 8,
+      "input": "correct response presented 8778s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-3",
+      "instance": 9,
+      "input": "correct response presented 7592s after issue (ttl 60s)",
+      "expected": "REJECT:CHALLENGE_EXPIRED",
+      "actual": "REJECT:CHALLENGE_EXPIRED",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 0,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 1,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 2,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 3,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 4,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 5,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 6,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 7,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 8,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-4",
+      "instance": 9,
+      "input": "response to verifier-b's challenge presented to verifier-a",
+      "expected": "REJECT:VERIFIER_MISMATCH",
+      "actual": "REJECT:VERIFIER_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 0,
+      "input": "robot-002 answers (as robot-002) a challenge for robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 1,
+      "input": "robot-002 answers claiming to be robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 2,
+      "input": "robot-002 answers (as robot-002) a challenge for robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 3,
+      "input": "robot-002 answers claiming to be robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 4,
+      "input": "robot-002 answers (as robot-002) a challenge for robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 5,
+      "input": "robot-002 answers claiming to be robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 6,
+      "input": "robot-002 answers (as robot-002) a challenge for robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 7,
+      "input": "robot-002 answers claiming to be robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 8,
+      "input": "robot-002 answers (as robot-002) a challenge for robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 9,
+      "input": "robot-002 answers claiming to be robot-001",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 0,
+      "input": "valid Day-3 identity statement presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 1,
+      "input": "valid Day-3 identity statement presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 2,
+      "input": "valid Day-3 identity statement presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 3,
+      "input": "valid Day-3 identity statement presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 4,
+      "input": "valid Day-3 identity statement presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 5,
+      "input": "valid release-manifest signature by robot-001's key presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 6,
+      "input": "valid release-manifest signature by robot-001's key presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 7,
+      "input": "valid release-manifest signature by robot-001's key presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 8,
+      "input": "valid release-manifest signature by robot-001's key presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 9,
+      "input": "valid release-manifest signature by robot-001's key presented as a response",
+      "expected": [
+        "REJECT:SIGNATURE_INVALID",
+        "REJECT:RESPONSE_MALFORMED"
+      ],
+      "actual": "REJECT:SIGNATURE_INVALID",
+      "match": true,
+      "rejected": true
+    }
+  ]
+}
