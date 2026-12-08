@@ -15,4 +15,4 @@ verify.py never imports manifest.py, so the release verifier carries no builder/
 identity.py holds both sides of the identity statement (EV5-06 noted).
 """
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"

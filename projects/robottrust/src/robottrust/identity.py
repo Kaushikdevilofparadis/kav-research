@@ -17,8 +17,8 @@ shared trust root still speaks for that machine: the label is only as good as wh
 writes the trust root. A dedicated identity trust-root schema is the planned fix.
 
 What an OK does NOT prove (see docs/threat-model.md):
-- Freshness. There is no nonce or challenge yet, so an old statement can be replayed.
-  The `issued` field is informational only. Replay protection is week 2's job.
+- Freshness. A static statement can be replayed forever; the `issued` field is
+  informational only. For a fresh proof use challenge-response (`challenge.py`, v0.1.3).
 - That the key is still held only by the robot (key theft, no revocation yet).
 - Anything about the software the robot runs (that is the release manifest's job),
   or that the robot is safe.

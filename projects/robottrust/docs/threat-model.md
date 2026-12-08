@@ -66,7 +66,7 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 
 | Risk | Status | Where tracked |
 |---|---|---|
-| **Replay and freeze.** An old authentic release or identity statement verifies again. A rollback floor (`min_release_seq`) is optional for releases; identity statements have no freshness at all. | **Open — week 2 of the plan** (nonces, freshness windows, replay protection). v0.2 will use TUF's timestamp and snapshot roles. | EV1-06; RT-E001 test 10; identity test `test_replay_is_accepted_documented_limit` |
+| **Replay and freeze.** An old authentic release or identity statement verifies again. A rollback floor (`min_release_seq`) is optional for releases; identity statements have no freshness at all. | **Releases: open in v0.1.x** — python-tuf rejected every pre-registered rollback/freeze case in RT-E004; v0.2 adopts it. **Identity: addressed in v0.1.3 for live proofs** by verifier-issued, single-use, expiring nonces (`challenge.py`, RT-E005, pending review); static statements still replay; real-time relay not addressed. | EV1-06; RT-E001 test 10; RT-E004; RT-E005; `tests/test_challenge.py` |
 | Files changed after verification (verify-then-use gap) | Open | EV1-07, EV3-07 |
 | Any trusted key may sign any release line | Open (opt-in `expected_release_id` only partly helps) | EV1-05 |
 | Key compromise, revocation, expiry | Not implemented | EV1-09 |
@@ -80,7 +80,7 @@ The verifier process and its host OS; Python's hashlib; pyca/cryptography and th
 | Release and identity tie to the trust root only; nothing ties a machine's identity to the releases it runs | Not designed yet | Robot Passport, week 14 |
 | What the robot is *running*, or whether it is *safe* | Out of scope (needs attestation, C4/C5; safety, C8) | charter |
 
-## 8. Why replay protection is still missing
+## 8. Why replay protection is still missing (status 2026-12-08: identity challenge-response added in v0.1.3; releases move to TUF in v0.2)
 
 A signature answers "who wrote this?", never "when?" or "is this still the latest?". An old release or statement was genuinely signed, so it stays genuinely signed forever. Stopping replay needs one of: a floor the verifier keeps (the newest sequence number it has seen), the publisher signing short-lived freshness information (as TUF's timestamp role does), or a challenge the verifier invents and the robot must sign now (a nonce). RobotTrust v0.1.2 has only a floor that the **caller** must pass in each time (`min_release_seq`), for releases; the verifier itself stores nothing. Identity statements have none of these. That is the plan's week-2 work, and the founder decided on 2026-12-03 to build it on python-tuf rather than invent a new format.
 
