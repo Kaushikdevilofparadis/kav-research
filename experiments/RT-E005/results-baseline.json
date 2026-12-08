@@ -1,0 +1,577 @@
+{
+  "experiment": "RT-E005",
+  "arm": "baseline",
+  "seed": 20261208,
+  "git": {
+    "commit": "2250fe8a4618a9dff17ed63ff22f7e3ab096b3743f37b637b3b192ca407969df",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "robottrust": "0.1.2"
+  },
+  "summary_matches": {
+    "E5-V": "1/1",
+    "E5-1": "10/10",
+    "E5-2": "10/10",
+    "E5-3": "10/10",
+    "E5-4": "10/10",
+    "E5-5": "10/10",
+    "E5-6": "10/10"
+  },
+  "attack_rows_rejected": 10,
+  "all_match": true,
+  "outcome_fingerprint": "255b7d22330e455095144d9f3876f37defa201ca0c386d616d34beb7ab27fc8f",
+  "rows": [
+    {
+      "id": "E5-V",
+      "instance": 0,
+      "input": "fresh identity statement from robot-001",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 0,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 1,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 2,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 3,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 4,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 5,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 6,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 7,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 8,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-1",
+      "instance": 9,
+      "input": "recorded robot-001 statement replayed a second time",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 0,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 1,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 2,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 3,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 4,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 5,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 6,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 7,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 8,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-2",
+      "instance": 9,
+      "input": "recorded robot-001 statement replayed against a new session",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 0,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 1,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 2,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 3,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 4,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 5,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 6,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 7,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 8,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-3",
+      "instance": 9,
+      "input": "recorded robot-001 statement replayed long after it was made",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 0,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 1,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 2,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 3,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 4,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 5,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 6,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 7,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 8,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-4",
+      "instance": 9,
+      "input": "recorded robot-001 statement replayed to another verifier",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-5",
+      "instance": 0,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 1,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 2,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 3,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 4,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 5,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 6,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 7,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 8,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-5",
+      "instance": 9,
+      "input": "robot-002 statement where robot-001 is expected",
+      "expected": "REJECT:MACHINE_MISMATCH",
+      "actual": "REJECT:MACHINE_MISMATCH",
+      "match": true,
+      "rejected": true
+    },
+    {
+      "id": "E5-6",
+      "instance": 0,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 1,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 2,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 3,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 4,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 5,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 6,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 7,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 8,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    },
+    {
+      "id": "E5-6",
+      "instance": 9,
+      "input": "cross-protocol: no response concept in v0.1.2",
+      "expected": "N/A",
+      "actual": "N/A",
+      "match": true,
+      "rejected": false
+    }
+  ]
+}
