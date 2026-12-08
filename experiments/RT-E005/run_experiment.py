@@ -161,7 +161,7 @@ def main(argv=None):
             for i in range(10):
                 ch = va.issue("robot-001")
                 if i % 2 == 0:
-                    r, s = respond(ch, robots["robot-002"])                 # honest about being robot-002
+                    r, s = respond(ch, robots["robot-002"], claim="robot-002")  # honest about being robot-002
                     desc = "robot-002 answers (as robot-002) a challenge for robot-001"
                 else:
                     r, s = respond(ch, robots["robot-002"], claim="robot-001")  # lies about its name
